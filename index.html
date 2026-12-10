@@ -372,6 +372,32 @@ header[hidden],section[hidden],div[hidden].wrap,.marq[hidden]{display:none!impor
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101512;color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:90;transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+/* ---- v9: motion graphics ---- */
+.hero:after{content:"";position:absolute;inset:-12% -25% auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 25% 40%,rgba(200,255,61,.2),transparent 70%),radial-gradient(35% 45% at 75% 30%,rgba(60,220,190,.16),transparent 70%),radial-gradient(40% 45% at 55% 75%,rgba(230,195,106,.14),transparent 70%);animation:meshr 40s linear infinite}
+@keyframes meshr{to{transform:rotate(1turn)}}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hw{display:inline-block;opacity:0;transform:translateY(26px);animation:hw .8s var(--ease) forwards;animation-delay:calc(var(--i)*110ms + 150ms)}
+@keyframes hw{to{opacity:1;transform:none}}
+.hl{translate:0 calc(var(--sy,0)*-.12px)}
+.btn{translate:var(--tx,0px) var(--ty,0px);transition:transform .35s var(--spring),box-shadow .3s,translate .25s var(--ease)}
+.steps{position:relative;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps:before{content:"";position:absolute;left:34px;top:30px;bottom:30px;width:2px;background:linear-gradient(var(--acc),var(--gold));transform:scaleY(0);transform-origin:top;transition:transform 1.2s var(--ease)}
+@media(min-width:800px){.steps:before{left:8%;right:8%;top:34px;bottom:auto;width:auto;height:2px;transform:scaleX(0);transform-origin:left}}
+.steps.in:before{transform:none}
+.stp{position:relative;padding:18px 18px 18px 64px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 80%,transparent);opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+@media(min-width:800px){.stp{padding:60px 18px 18px}}
+.steps.in .stp{opacity:1;transform:none}
+.steps.in .stp:nth-child(2){transition-delay:.18s}.steps.in .stp:nth-child(3){transition-delay:.36s}
+.stp i{position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accink);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
+.stp b{font:800 20px "Playfair Display",Georgia,serif;display:block;margin-bottom:4px}
+.stp p{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{padding:18px;border-radius:22px;border:1px solid var(--line);text-align:center;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.stats b{display:block;font:800 40px "Playfair Display",Georgia,serif;background:linear-gradient(90deg,var(--gold),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mute);font-size:13px;font-weight:600}
+
 .vopt{display:none;flex-wrap:wrap;gap:12px;margin:8px 0}
 #create .studio[data-m="Video"] .vopt{display:flex}
 .vopt label{display:grid;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
@@ -451,7 +477,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="pgnav" id="pgnav"><a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a><a href="#audio">Audio</a><a href="#chat">Chat &amp; Code</a><a href="#upscale">Upscale</a><a href="#reframe">Reframe</a><a href="#agents">Agents</a><a href="#files">Files</a><a href="#pricing">Pricing</a><button class="srch" id="sb2" type="button"><span data-ic="search" class="ic"></span><span>Search</span></button><button class="thb" id="th" type="button" aria-label="Day or night mode"></button></div>
 
 <main id="top">
-<header class="hero"><div class="bbl"></div><div class="wrap"><div class="hl"></div>
+<header class="hero"><video class="hbg" id="hbg" src="media/hero.mp4" muted loop playsinline autoplay preload="metadata"></video><div class="bbl"></div><div class="wrap"><div class="hl"></div>
 <span class="tag"><b>NEW</b> · Image, video, audio and agents in one place</span>
 <h1>Create <em>cinematic</em> AI<br>images &amp; videos</h1>
 <p>Top AI models in one workspace. Write a prompt, generate, and spend your credits.</p>
@@ -461,6 +487,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 
 <div class="marq"><div id="mq"></div></div>
 
+<section id="how"><div class="wrap"><h2>How it works</h2><p class="sub">From idea to result in three steps.</p>
+<div class="steps"><div class="stp"><i>1</i><b>Describe</b><p>Write a prompt in English or Hindi, or add a reference image.</p></div><div class="stp"><i>2</i><b>Choose a model</b><p>Pick a model, quality and format. The cost shows before you press Generate.</p></div><div class="stp"><i>3</i><b>Create and download</b><p>Get your result, upscale it to 4K and find everything in My Files.</p></div></div>
+<div class="stats"><div><b class="cn" data-to="50">0</b><span>free credits</span></div><div><b class="cn" data-to="14">0</b><span>models</span></div><div><b class="cn" data-to="4" data-suf="K">0</b><span>upscale</span></div><div><b class="cn" data-to="25" data-suf="+">0</b><span>tools</span></div></div></div></section>
 <section id="showcase"><div class="wrap"><h2>Made with GrativeTools</h2><p class="sub">Video showcase.</p><div class="vgrid" id="vgrid"></div></div></section>
 <section id="pmq"><div class="wrap" style="max-width:none;padding:0"><div class="mrow" id="mr1"></div><div class="mrow rev" id="mr2"></div></div></section>
 <section id="products"><div class="wrap"><h2>One platform, every creative tool</h2><p class="sub">Pick a studio. Each one has its own workspace, models and controls.</p><div class="bento" id="bento"></div></div></section>
@@ -853,7 +882,7 @@ $("#fl2").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;co
  try{const d=await GT.getBlob(id);dlFile(d,"grativetools-"+id+"."+(b.dataset.k==="audio"?"mp3":"webp"))}catch(_){}};
 function banner(sel,key){const w=document.querySelector(sel+" .wrap");if(!w)return;let b=w.querySelector(":scope>.pbn");if(!b){b=document.createElement("div");b.className="pbn";w.prepend(b)}b.style.backgroundImage=`linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.1)),url(${BIMG[key]})`}
 const BK={upscale:["#upscale","files"],reframe:["#reframe","image"],image:["#create","image"],video:["#create","video"],audio:["#create","audio"],chat:["#chat","chat"],agents:["#agents","agents"],files:["#files","files"]};
-const PG={upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
+const PG={upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
 const ALIAS={create:"image",tools:"home",models:"home",faq:"home",feat:"home",top:"home",cta:"home"};
 const TTL={image:["Image Studio","Describe the image you want and press Generate."],video:["Video Studio","Describe a scene and press Generate. Video models need a paid provider."],audio:["Audio Studio","Type your text and choose a voice."]};
 function render(){
@@ -913,6 +942,15 @@ function audioTab(){if(document.querySelector("#mode .on").dataset.m!=="Audio")r
  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.dataset.ok)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.4});g.querySelectorAll("video").forEach(v=>io2.observe(v));
  setTimeout(()=>{if(!g.querySelector("video"))$("#showcase").style.display="none"},3500)})();
 fetch((window.GT_API||"")+"/models").then(r=>r.json()).then(d=>{AVL=d.avail||{};fillModels(document.querySelector("#mode .on").dataset.m)}).catch(()=>{});
+(function(){
+ const h=document.querySelector("header.hero h1");let i=0;
+ [...h.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const sp=document.createElement("span");sp.className="hw";sp.style.setProperty("--i",i++);sp.textContent=t;f.append(sp)});n.replaceWith(f)}else if(n.nodeName==="EM"){n.classList.add("hw");n.style.setProperty("--i",i++)}});
+ const hv=$("#hbg");hv.onerror=()=>hv.remove();hv.onloadeddata=()=>{hv.play().catch(()=>{})};
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||"",t0=performance.now();(function f(now){const p=Math.min(1,(now-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+ document.querySelectorAll(".cn").forEach(c=>cio.observe(c));
+ if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".btn:not(.sm)");document.querySelectorAll(".btn.mg2").forEach(x=>{if(x!==b){x.style.setProperty("--tx","0px");x.style.setProperty("--ty","0px");x.classList.remove("mg2")}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add("mg2");b.style.setProperty("--tx",((e.clientX-r.left-r.width/2)*.18)+"px");b.style.setProperty("--ty",((e.clientY-r.top-r.height/2)*.28)+"px")});
+ let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty("--sy",Math.min(scrollY,600));tk=false})},{passive:true});
+})();
 addEventListener("hashchange",render);render();
 $("#mods").onclick=e=>{const b=e.target.closest(".mc");if(!b)return;openTool(b.dataset.k,b.dataset.n,b.dataset.n)};
 const SUF={Cinematic:"cinematic lighting, film grain, shallow depth of field",Anime:"anime style, vibrant colors, clean line art",Product:"studio product shot, soft shadows, clean background",Portrait:"natural skin texture, soft window light, 85mm lens","3D":"3D render, soft global illumination, clean materials",Minimal:"minimal composition, negative space, calm palette"};
