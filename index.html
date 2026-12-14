@@ -372,8 +372,9 @@ header[hidden],section[hidden],div[hidden].wrap,.marq[hidden]{display:none!impor
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101512;color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:90;transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}.hero{overflow:hidden}
 /* ---- v9: motion graphics ---- */
-.hero:after{content:"";position:absolute;inset:-12% -25% auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 25% 40%,rgba(200,255,61,.2),transparent 70%),radial-gradient(35% 45% at 75% 30%,rgba(60,220,190,.16),transparent 70%),radial-gradient(40% 45% at 55% 75%,rgba(230,195,106,.14),transparent 70%);animation:meshr 40s linear infinite}
+.hero:after{content:"";position:absolute;inset:-12% 0 auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 25% 40%,rgba(200,255,61,.2),transparent 70%),radial-gradient(35% 45% at 75% 30%,rgba(60,220,190,.16),transparent 70%),radial-gradient(40% 45% at 55% 75%,rgba(230,195,106,.14),transparent 70%);animation:meshr 40s linear infinite}
 @keyframes meshr{to{transform:rotate(1turn)}}
 .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .hw{display:inline-block;opacity:0;transform:translateY(26px);animation:hw .8s var(--ease) forwards;animation-delay:calc(var(--i)*110ms + 150ms)}
@@ -477,7 +478,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="pgnav" id="pgnav"><a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a><a href="#audio">Audio</a><a href="#chat">Chat &amp; Code</a><a href="#upscale">Upscale</a><a href="#reframe">Reframe</a><a href="#agents">Agents</a><a href="#files">Files</a><a href="#pricing">Pricing</a><button class="srch" id="sb2" type="button"><span data-ic="search" class="ic"></span><span>Search</span></button><button class="thb" id="th" type="button" aria-label="Day or night mode"></button></div>
 
 <main id="top">
-<header class="hero"><video class="hbg" id="hbg" src="media/hero.mp4" muted loop playsinline autoplay preload="metadata"></video><div class="bbl"></div><div class="wrap"><div class="hl"></div>
+<header class="hero"><video class="hbg" id="hbg" src="media/1.mp4" muted loop playsinline autoplay preload="metadata"></video><div class="bbl"></div><div class="wrap"><div class="hl"></div>
 <span class="tag"><b>NEW</b> · Image, video, audio and agents in one place</span>
 <h1>Create <em>cinematic</em> AI<br>images &amp; videos</h1>
 <p>Top AI models in one workspace. Write a prompt, generate, and spend your credits.</p>
@@ -650,6 +651,9 @@ const REG=[
 {n:"FLUX.2 Klein (Free)",m:"Image",d:"Fast photoreal images. Free for everyone.",c:2,free:1,prov:"cf"},
 {n:"Flux Schnell (Free)",m:"Image",d:"Very fast drafts. Free for everyone.",c:2,free:1,prov:"cf"},
 {n:"Nano Banana",m:"Image",d:"Google image model with edit and reference support.",c:4,prov:"fal"},
+{n:"Nano Banana 2 (Gemini)",m:"Image",d:"Google Nano Banana 2. Edits and uses your reference image.",c:5,prov:"gem"},
+{n:"Nano Banana Pro (Gemini)",m:"Image",d:"Highest quality Nano Banana.",c:8,prov:"gem"},
+{n:"GPT Image (OpenAI)",m:"Image",d:"OpenAI image model with strong text rendering.",c:8,prov:"oai"},
 {n:"Flux 2",m:"Image",d:"High detail FLUX.2 Pro images.",c:5,prov:"fal"},
 {n:"Photo Motion (Free)",m:"Video",d:"Turns AI images into a smooth motion clip on your device.",c:7,free:1,prov:"local"},
 {n:"LTX 2.3 Fast",m:"Video",d:"Fast and affordable text to video.",c:8,prov:"cfv"},
@@ -938,7 +942,7 @@ async function runTranslate(){const t=$("#pr").value.trim(),to=$("#tl").value;if
   $("#tcp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(d.reply)}}catch(e){o.innerHTML='<p class="note" style="grid-column:1/-1">'+String(e.message).replace(/</g,"&lt;")+"</p>"}
  $("#go").disabled=false}
 function audioTab(){if(document.querySelector("#mode .on").dataset.m!=="Audio")return false;if(curTab==="Voice Change"){toast("Voice Change is coming soon");return true}if(curTab==="Translate"){runTranslate();return true}return false}
-(function(){const g=$("#vgrid");for(let i=1;i<=6;i++){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.src="media/showcase-"+i+".mp4";v.onerror=()=>v.remove();v.onloadeddata=()=>{v.dataset.ok=1};g.appendChild(v)}
+(function(){const g=$("#vgrid");for(let i=1;i<=6;i++){const v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.src="media/"+(i+1)+".mp4";v.onerror=()=>v.remove();v.onloadeddata=()=>{v.dataset.ok=1};g.appendChild(v)}
  const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!v.dataset.ok)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.4});g.querySelectorAll("video").forEach(v=>io2.observe(v));
  setTimeout(()=>{if(!g.querySelector("video"))$("#showcase").style.display="none"},3500)})();
 fetch((window.GT_API||"")+"/models").then(r=>r.json()).then(d=>{AVL=d.avail||{};fillModels(document.querySelector("#mode .on").dataset.m)}).catch(()=>{});
