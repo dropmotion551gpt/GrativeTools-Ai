@@ -372,6 +372,8 @@ header[hidden],section[hidden],div[hidden].wrap,.marq[hidden]{display:none!impor
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101512;color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:90;transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+.mpop{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));max-height:64vh;z-index:90;background:var(--bg2)!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 30px 80px rgba(0,0,0,.6)}
+#studio[data-m="Image"] .outw{min-height:140px}
 html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}.hero{overflow:hidden}
 /* ---- v9: motion graphics ---- */
 .hero:after{content:"";position:absolute;inset:-12% 0 auto;height:560px;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 25% 40%,rgba(200,255,61,.2),transparent 70%),radial-gradient(35% 45% at 75% 30%,rgba(60,220,190,.16),transparent 70%),radial-gradient(40% 45% at 55% 75%,rgba(230,195,106,.14),transparent 70%);animation:meshr 40s linear infinite}
@@ -686,7 +688,7 @@ const fillModels=m=>{const l=REG.filter(r=>r.m===m),av=l.filter(isAvail),keep=$(
 $("#md").onchange=updCost;$("#n").onchange=updCost;$("#vd").onchange=updCost;$("#ql").onchange=updCost;
 function renderPicker(q){const mode=document.querySelector("#mode .on").dataset.m,qq=(q||"").toLowerCase();const l=REG.filter(r=>r.m===mode&&(!qq||(r.n+" "+r.d).toLowerCase().includes(qq)));
  $("#mpl").innerHTML=l.map(r=>{const ok=isAvail(r);return `<button type="button" class="mi${ok?"":" off"}" data-n="${r.n}"${ok?"":" disabled"}><span class="mt1"><b>${r.n.replace(" (Free)","")}</b>${r.free?'<em class="fr">FREE</em>':""}${ok?"":'<em class="lk">Unavailable</em>'}</span><small>${r.d}</small><span class="cr">${r.c===0?"Free":r.c+" credits"}</span></button>`}).join("")||'<p class="note">No models found.</p>'}
-$("#mp").onclick=()=>{const p=$("#mpop");p.hidden=!p.hidden;if(!p.hidden){$("#mps").value="";renderPicker("");$("#mps").focus()}};
+$("#mp").onclick=()=>{const p=$("#mpop");if(p.parentNode!==document.body)document.body.appendChild(p);p.hidden=!p.hidden;if(!p.hidden){$("#mps").value="";renderPicker("");$("#mps").focus()}};
 $("#mps").oninput=e=>renderPicker(e.target.value);
 $("#mpl").onclick=e=>{const b=e.target.closest(".mi");if(!b||b.disabled)return;$("#md").value=b.dataset.n;updCost();$("#mpop").hidden=true};
 document.addEventListener("click",e=>{if(!e.target.closest("#mpop,#mp"))$("#mpop").hidden=true});
@@ -888,7 +890,7 @@ function banner(sel,key){const w=document.querySelector(sel+" .wrap");if(!w)retu
 const BK={upscale:["#upscale","files"],reframe:["#reframe","image"],image:["#create","image"],video:["#create","video"],audio:["#create","audio"],chat:["#chat","chat"],agents:["#agents","agents"],files:["#files","files"]};
 const PG={upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
 const ALIAS={create:"image",tools:"home",models:"home",faq:"home",feat:"home",top:"home",cta:"home"};
-const TTL={image:["Image Studio","Describe the image you want and press Generate."],video:["Video Studio","Describe a scene and press Generate. Video models need a paid provider."],audio:["Audio Studio","Type your text and choose a voice."]};
+const TTL={image:["Image Studio","Describe the image you want and press Generate."],video:["Video Studio","Describe a scene, choose a model and press Generate."],audio:["Audio Studio","Type your text and choose a voice."]};
 function render(){
  const raw=(location.hash||"#home").slice(1);let p=ALIAS[raw]||raw;if(!PG[p])p="home";
  const keep=new Set(PG[p].map(s=>document.querySelector(s)).filter(Boolean));
