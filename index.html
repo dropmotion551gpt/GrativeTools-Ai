@@ -372,6 +372,51 @@ header[hidden],section[hidden],div[hidden].wrap,.marq[hidden]{display:none!impor
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101512;color:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:90;transition:.3s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+/* Free Tools page */
+#freetools .ftg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+@media(min-width:760px){#freetools .ftg{grid-template-columns:repeat(5,1fr)}}
+#freetools .ftb{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;min-height:104px;padding:13px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 82%,transparent);color:var(--ink);cursor:pointer;transition:transform .4s var(--spring,cubic-bezier(.2,.9,.3,1.2)),border-color .2s,box-shadow .3s;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#freetools .ftb .ic svg{width:22px;height:22px;stroke:var(--acc2)}
+#freetools .ftb b{font-size:14px;line-height:1.2}
+#freetools .ftb small{color:var(--mute);font-size:12px;line-height:1.3}
+#freetools .ftb:hover{transform:translateY(-3px)}
+#freetools .ftb.on{border-color:var(--acc2);box-shadow:0 14px 34px -16px var(--glow,rgba(126,211,33,.5));background:color-mix(in srgb,var(--acc) 14%,var(--bg2))}
+#freetools .ftp{padding:18px;border-radius:26px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#freetools .ftp h3{font:800 24px "Playfair Display",Georgia,serif;margin:0 0 2px}
+#freetools .ftnote{padding:12px 14px;border-radius:16px;border:1px dashed var(--line);color:var(--mute);font-size:13px;line-height:1.5}
+#freetools .ft-form{display:grid;gap:12px;margin-top:14px}
+#freetools .ft-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#freetools .ft-l{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+#freetools .ft-in{min-height:48px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:500;width:100%;box-sizing:border-box}
+#freetools textarea.ft-in{min-height:120px;resize:vertical;line-height:1.5}
+#freetools input[type=range]{width:100%;min-height:36px;accent-color:var(--acc2)}
+#freetools .ft-chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.4}
+#freetools .ft-chk input{width:24px;height:24px;flex:none;accent-color:var(--acc2)}
+#freetools .ft-msg{font-size:13px;min-height:18px;margin:0;line-height:1.4}
+#freetools .ft-msg.err{color:#e5484d}
+#freetools .ft-msg.ok{color:var(--acc2)}
+#freetools .ft-small{font-size:12.5px;color:var(--mute);margin:0;line-height:1.5;word-break:break-word}
+#freetools .ft-chips,#freetools .ft-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#freetools .btn{min-height:46px}
+#freetools .ft-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#freetools .ft-q{counter-reset:q}
+#freetools .ft-item{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+#freetools .ft-item.paid{opacity:.55}
+#freetools .ft-item.paid b{text-decoration:line-through}
+#freetools .ft-item.soon{border-color:#e5a44d}
+#freetools .ft-item p{margin:4px 0 0;line-height:1.5}
+#freetools .ft-total{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--acc) 16%,var(--bg2));font-weight:700}
+#freetools .ft-total b{font:800 28px "Playfair Display",Georgia,serif}
+#freetools .ft-cd{font-weight:700;font-size:13px;color:var(--acc2)}
+#freetools .ft-big2{font-weight:700;margin:8px 0}
+#freetools .ft-prev{max-width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#fff}
+#freetools .ft-sum{line-height:1.7;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+#freetools .ft-chat{display:grid;gap:8px;align-content:start;min-height:160px;max-height:300px;overflow:auto;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+#freetools .ft-bub{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--bg2));max-width:88%;line-height:1.45;font-size:14px}
+#freetools .ft-bub.me{justify-self:end;background:var(--acc);color:#10210b}
+#freetools .ft-send{grid-template-columns:1fr auto}
+#freetools :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+
 .mpop{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));max-height:64vh;z-index:90;background:var(--bg2)!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 30px 80px rgba(0,0,0,.6)}
 #studio[data-m="Image"] .outw{min-height:140px}
 html{overflow-x:hidden}body{overflow-x:clip;max-width:100vw}.hero{overflow:hidden}
@@ -477,7 +522,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="pm" id="pm" hidden><div class="pmh"><span id="pma"></span><div><b id="pmn">User</b><small id="pme"></small></div></div><div class="pmc"><span data-ic="bolt" class="ic" style="color:var(--acc2)"></span><b id="pmc">0</b> credits<a href="#pricing">Top up</a></div><button id="mcr">My creations</button><button id="mpf">Edit profile</button><a href="#pricing">Plans</a><button id="lo">Sign out</button></div>
 <a class="btn" id="upg" href="#pricing">Upgrade</a>
 </div></nav>
-<div class="pgnav" id="pgnav"><a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a><a href="#audio">Audio</a><a href="#chat">Chat &amp; Code</a><a href="#upscale">Upscale</a><a href="#reframe">Reframe</a><a href="#agents">Agents</a><a href="#files">Files</a><a href="#pricing">Pricing</a><button class="srch" id="sb2" type="button"><span data-ic="search" class="ic"></span><span>Search</span></button><button class="thb" id="th" type="button" aria-label="Day or night mode"></button></div>
+<div class="pgnav" id="pgnav"><a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a><a href="#audio">Audio</a><a href="#chat">Chat &amp; Code</a><a href="#upscale">Upscale</a><a href="#reframe">Reframe</a><a href="#freetools">Free Tools</a><a href="#agents">Agents</a><a href="#files">Files</a><a href="#pricing">Pricing</a><button class="srch" id="sb2" type="button"><span data-ic="search" class="ic"></span><span>Search</span></button><button class="thb" id="th" type="button" aria-label="Day or night mode"></button></div>
 
 <main id="top">
 <header class="hero"><video class="hbg" id="hbg" src="media/1.mp4" muted loop playsinline autoplay preload="metadata"></video><div class="bbl"></div><div class="wrap"><div class="hl"></div>
@@ -537,6 +582,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <section id="files"><div class="wrap"><h2>My Files</h2><p class="sub">Everything you generate with this account, with its model and date.</p>
 <div class="chips" id="ft2"><button class="on" data-k="all">All</button><button data-k="image">Images</button><button data-k="video">Videos</button><button data-k="audio">Audio</button></div>
 <div class="fgrid" id="fl2"></div></div></section>
+<section id="freetools"><div class="wrap"><div class="rv"><h2>Free Tools</h2><p class="sub">10 muft tools jo seedha aapke phone par chalte hain. Koi paisa ya API nahi lagta.</p></div>
+<p class="ftnote">Ye tools rule-based hain aur aapke device par chalte hain. Ye AI model nahi hain. Aapka data kisi server par nahi jaata. Ledger, reminders aur FAQ sirf is phone ke browser me save hote hain.</p>
+<div class="ftg" id="ftg"></div><div class="ftp" id="ftp" tabindex="-1"></div></div></section>
+
 <section id="upscale"><div class="wrap"><h2>Upscale to 2K or 4K</h2><p class="sub">Enlarge a photo on your device. Nothing is uploaded, and it is free.</p>
 <div class="tp"><div class="dock"><label class="drop" for="uf" id="udrop"><span data-ic="up" class="ic"></span><b>Choose an image</b><small>PNG, JPG or WEBP</small></label><input type="file" id="uf" accept="image/*" hidden>
 <div class="pills"><select class="ps" id="us"><option value="2048">2K (2048 px)</option><option value="3840" selected>4K (3840 px)</option></select><label class="rg">Sharpen <input type="range" id="ush" min="0" max="100" value="40"></label></div>
@@ -626,7 +675,7 @@ swap:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
 agent:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/>',
 flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h4a3 3 0 0 1 3 3M7 18h4a3 3 0 0 0 3-3M14 12h3"/>',
 crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/>',
-arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7M12 17h.01"/>',speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
 dl:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
 copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
 redo:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
@@ -887,8 +936,8 @@ $("#fl2").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;co
  if(b.dataset.a==="fx"){try{await GT.delAsset(id);fCache=fCache.filter(x=>x.id!==id);drawFiles()}catch(_){}return}
  try{const d=await GT.getBlob(id);dlFile(d,"grativetools-"+id+"."+(b.dataset.k==="audio"?"mp3":"webp"))}catch(_){}};
 function banner(sel,key){const w=document.querySelector(sel+" .wrap");if(!w)return;let b=w.querySelector(":scope>.pbn");if(!b){b=document.createElement("div");b.className="pbn";w.prepend(b)}b.style.backgroundImage=`linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.1)),url(${BIMG[key]})`}
-const BK={upscale:["#upscale","files"],reframe:["#reframe","image"],image:["#create","image"],video:["#create","video"],audio:["#create","audio"],chat:["#chat","chat"],agents:["#agents","agents"],files:["#files","files"]};
-const PG={upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
+const BK={freetools:["#freetools","files"],upscale:["#upscale","files"],reframe:["#reframe","image"],image:["#create","image"],video:["#create","video"],audio:["#create","audio"],chat:["#chat","chat"],agents:["#agents","agents"],files:["#files","files"]};
+const PG={freetools:["#freetools"],upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
 const ALIAS={create:"image",tools:"home",models:"home",faq:"home",feat:"home",top:"home",cta:"home"};
 const TTL={image:["Image Studio","Describe the image you want and press Generate."],video:["Video Studio","Describe a scene, choose a model and press Generate."],audio:["Audio Studio","Type your text and choose a voice."]};
 function render(){
@@ -957,6 +1006,301 @@ fetch((window.GT_API||"")+"/models").then(r=>r.json()).then(d=>{AVL=d.avail||{};
  if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".btn:not(.sm)");document.querySelectorAll(".btn.mg2").forEach(x=>{if(x!==b){x.style.setProperty("--tx","0px");x.style.setProperty("--ty","0px");x.classList.remove("mg2")}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add("mg2");b.style.setProperty("--tx",((e.clientX-r.left-r.width/2)*.18)+"px");b.style.setProperty("--ty",((e.clientY-r.top-r.height/2)*.28)+"px")});
  let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty("--sy",Math.min(scrollY,600));tk=false})},{passive:true});
 })();
+/* ===== Free Tools (#freetools): 10 rule-based tools, all run on the device ===== */
+(function(){
+"use strict";
+var root=document.getElementById("freetools");if(!root)return;
+var Q=function(s,c){return (c||root).querySelector(s)};
+var h=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+var say=function(el,t,ok){el.textContent=t;el.className="ft-msg "+(ok?"ok":"err")};
+var save=function(url,name){var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+var readImg=function(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);res(i)};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};i.src=u})};
+var WORD=/[\p{L}\p{M}\p{N}]+/gu;
+var STOP=new Set("है हैं का की के में से को और पर यह वह था थी थे एक भी कि तो ही नहीं या जो इस उस कर the is are was were a an of to in and for on with as by at it this that be or from".split(" "));
+var sents=function(t){return String(t).split(/\n+/).reduce(function(a,l){return a.concat(l.match(/[^।.!?]+[।.!?]*/g)||[])},[]).map(function(s){return s.trim()}).filter(function(s){return s.length>1})};
+var words=function(t){return String(t).toLowerCase().match(WORD)||[]};
+var lenG=function(w){return Array.from(w).length};
+
+/* ---------- 1. Sarkari photo resizer ---------- */
+function toolPhoto(el){
+ var $=function(s){return el.querySelector(s)},outUrl=null;
+ el.innerHTML='<div class="ft-form">'+
+ '<label class="ft-l">Photo chuniye<input class="ft-in" type="file" id="ph-f" accept="image/*"></label>'+
+ '<div class="ft-chips" aria-label="Taiyaar size"><button type="button" class="btn ghost sm" data-p="200x230">200 x 230</button><button type="button" class="btn ghost sm" data-p="413x531">413 x 531 (35x45 mm)</button><button type="button" class="btn ghost sm" data-p="300x300">300 x 300</button><button type="button" class="btn ghost sm" data-p="x">Size khali karo</button></div>'+
+ '<div class="ft-row"><label class="ft-l">Chaudai (px)<input class="ft-in" id="ph-w" type="number" min="20" max="6000" inputmode="numeric" placeholder="jaise 200"></label><label class="ft-l">Unchai (px)<input class="ft-in" id="ph-h" type="number" min="20" max="6000" inputmode="numeric" placeholder="jaise 230"></label></div>'+
+ '<label class="ft-l">Max size (KB)<input class="ft-in" id="ph-k" type="number" min="5" max="5000" inputmode="numeric" value="50"></label>'+
+ '<label class="ft-chk"><input type="checkbox" id="ph-c" checked><span>Photo ko size ke hisaab se kaato (crop). Band karne par poori photo safed border ke saath aayegi.</span></label>'+
+ '<p class="ft-small">Chaudai aur unchai dono doge to size fix rahega aur sirf quality kam hogi. Dono khali chhodoge to size bhi zaroorat par chhota hoga.</p>'+
+ '<button type="button" class="btn" id="ph-go">Chhota karo</button><p class="ft-msg" id="ph-m" role="status"></p>'+
+ '<div id="ph-o" hidden><img class="ft-prev" id="ph-i" alt="Taiyaar photo"><p class="ft-big2" id="ph-s"></p><button type="button" class="btn" id="ph-d">Download JPEG</button></div></div>';
+ el.querySelector(".ft-chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;var p=b.dataset.p.split("x");$("#ph-w").value=p[0]||"";$("#ph-h").value=p[1]||""};
+ $("#ph-go").onclick=async function(){
+  var m=$("#ph-m"),f=$("#ph-f").files[0];
+  if(!f){say(m,"Pehle photo chuniye.");return}
+  if(!/^image\//.test(f.type)){say(m,"Ye file photo nahi hai. JPG ya PNG chuniye.");return}
+  var w=+$("#ph-w").value||0,hh=+$("#ph-h").value||0,maxKB=+$("#ph-k").value;
+  if(!(maxKB>=5)){say(m,"Max size KB sahi daaliye (kam se kam 5).");return}
+  if((w&&!hh)||(!w&&hh)){say(m,"Chaudai aur unchai dono daaliye, ya dono khali chhodiye.");return}
+  if(w&&(w<20||hh<20||w>6000||hh>6000)){say(m,"Size 20 se 6000 px ke beech rakhiye.");return}
+  var img;try{img=await readImg(f)}catch(e){say(m,"Ye photo khul nahi paayi. Dusri JPG ya PNG photo try kijiye.");return}
+  say(m,"Kaam chal raha hai...",true);$("#ph-o").hidden=true;
+  var fixed=!!(w&&hh),cw=fixed?w:img.naturalWidth,ch=fixed?hh:img.naturalHeight,crop=$("#ph-c").checked,maxB=maxKB*1024;
+  if(!fixed){var mx=Math.max(cw,ch);if(mx>2000){cw=Math.round(cw*2000/mx);ch=Math.round(ch*2000/mx)}}
+  function draw(cw,ch){var c=document.createElement("canvas");c.width=cw;c.height=ch;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cw,ch);g.imageSmoothingQuality="high";
+   var iw=img.naturalWidth,ih=img.naturalHeight,s=crop?Math.max(cw/iw,ch/ih):Math.min(cw/iw,ch/ih),dw=iw*s,dh=ih*s;g.drawImage(img,(cw-dw)/2,(ch-dh)/2,dw,dh);return c}
+  function tb(c,q){return new Promise(function(r){c.toBlob(r,"image/jpeg",q)})}
+  async function best(c){var lo=.05,hi=.95,b=await tb(c,hi);if(b&&b.size<=maxB)return {b:b,q:hi};
+   b=await tb(c,lo);if(!b||b.size>maxB)return null;var res={b:b,q:lo};
+   for(var i=0;i<8;i++){var mid=(lo+hi)/2,bb=await tb(c,mid);if(bb&&bb.size<=maxB){res={b:bb,q:mid};lo=mid}else hi=mid}return res}
+  var out=null;
+  for(var t=0;t<14;t++){out=await best(draw(cw,ch));if(out||fixed)break;cw=Math.round(cw*.85);ch=Math.round(ch*.85);if(cw<40||ch<40)break}
+  if(!out){say(m,fixed?("Is "+cw+" x "+ch+" size me "+maxKB+" KB tak nahi aa paaya. KB limit badhaiye ya size chhota kijiye."):"Itni chhoti KB limit me photo nahi aa paayi. KB limit badhaiye.");return}
+  if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(out.b);
+  $("#ph-i").src=outUrl;$("#ph-s").textContent="Taiyaar: "+cw+" x "+ch+" px, "+(out.b.size/1024).toFixed(1)+" KB (limit "+maxKB+" KB)";
+  $("#ph-d").onclick=function(){save(outUrl,"photo-"+cw+"x"+ch+".jpg")};$("#ph-o").hidden=false;say(m,"Ho gaya. Neeche download dabaiye.",true)};
+}
+
+/* ---------- 2. UPI QR maker ---------- */
+function loadQR(){return new Promise(function(res,rej){if(window.qrcode)return res(window.qrcode);var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";s.async=true;var to=setTimeout(function(){rej(new Error("timeout"))},12000);s.onload=function(){clearTimeout(to);window.qrcode?res(window.qrcode):rej(new Error("lib"))};s.onerror=function(){clearTimeout(to);rej(new Error("net"))};document.head.appendChild(s)})}
+function toolQR(el){
+ var $=function(s){return el.querySelector(s)},link="";
+ el.innerHTML='<div class="ft-form">'+
+ '<label class="ft-l">UPI ID<input class="ft-in" id="q-id" placeholder="jaise dukaan@upi" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
+ '<label class="ft-l">Dukaan ka naam<input class="ft-in" id="q-n" maxlength="40" placeholder="jaise Sharma General Store"></label>'+
+ '<label class="ft-l">Rakam (optional, Rs)<input class="ft-in" id="q-a" inputmode="decimal" placeholder="khali chhodo to graahak khud daalega"></label>'+
+ '<button type="button" class="btn" id="q-go">QR banao</button><p class="ft-msg" id="q-m" role="status"></p>'+
+ '<div id="q-o" hidden><canvas id="q-c" class="ft-prev" aria-label="UPI QR code"></canvas><p class="ft-small" id="q-l"></p><div class="ft-act"><button type="button" class="btn" id="q-d">Download PNG</button><button type="button" class="btn ghost" id="q-cp">Link copy karo</button></div></div></div>';
+ $("#q-go").onclick=async function(){
+  var m=$("#q-m"),id=$("#q-id").value.trim(),name=$("#q-n").value.trim(),amt=$("#q-a").value.trim().replace(",",".");
+  if(!/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z0-9]{2,64}$/.test(id)){say(m,"UPI ID sahi nahi hai. Aisi hoti hai: naam@bank (jaise dukaan@upi).");return}
+  if(!name){say(m,"Dukaan ka naam daaliye.");return}
+  if(amt&&(!/^\d{1,7}(\.\d{1,2})?$/.test(amt)||+amt<=0)){say(m,"Rakam sahi daaliye (jaise 250 ya 99.50), ya khali chhodiye.");return}
+  link="upi://pay?pa="+encodeURIComponent(id).replace(/%40/g,"@")+"&pn="+encodeURIComponent(name)+"&cu=INR"+(amt?"&am="+encodeURIComponent(amt):"");
+  say(m,"QR ban raha hai...",true);
+  try{await loadQR()}catch(e){say(m,"QR library load nahi hui. Internet check karke dobara dabaiye.");return}
+  try{
+   var qr=window.qrcode(0,"M");qr.addData(link);qr.make();
+   var n=qr.getModuleCount(),quiet=4,cell=Math.max(4,Math.floor(560/(n+quiet*2))),S=cell*(n+quiet*2),cap=96,c=$("#q-c");
+   c.width=S;c.height=S+cap;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
+   for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect((k+quiet)*cell,(r+quiet)*cell,cell,cell);
+   g.fillStyle="#111";g.textAlign="center";g.font="700 28px sans-serif";g.fillText(name,S/2,S+34,S-20);g.font="500 22px sans-serif";g.fillText(amt?("Rs "+amt):"UPI se bhugtaan karein",S/2,S+70,S-20);
+   $("#q-l").textContent=link;$("#q-o").hidden=false;say(m,"QR taiyaar hai. Kisi UPI app se scan karke ek baar test zaroor kijiye.",true);
+  }catch(e){say(m,"QR nahi ban paaya. UPI ID ya naam chhota karke dobara try kijiye.")}};
+ $("#q-d").onclick=function(){$("#q-c").toBlob(function(b){if(!b)return;var u=URL.createObjectURL(b);save(u,"upi-qr.png");setTimeout(function(){URL.revokeObjectURL(u)},4000)},"image/png")};
+ $("#q-cp").onclick=function(){if(navigator.clipboard&&link)navigator.clipboard.writeText(link).then(function(){say($("#q-m"),"Link copy ho gaya.",true)},function(){say($("#q-m"),"Copy nahi hua. Link ko dabakar select karke copy kijiye.")})};
+}
+
+/* ---------- 3. Munshi hisaab ---------- */
+function toolLedger(el){
+ var KEY="gt_ft_ledger",$=function(s){return el.querySelector(s)};
+ el.innerHTML='<div class="ft-form"><div class="ft-total"><span>Kul baaki udhaar</span><b id="l-t">Rs 0</b></div>'+
+ '<label class="ft-l">Naam<input class="ft-in" id="l-n" maxlength="40" placeholder="jaise Ramesh ji"></label>'+
+ '<div class="ft-row"><label class="ft-l">Rakam (Rs)<input class="ft-in" id="l-a" inputmode="decimal" placeholder="jaise 500"></label><label class="ft-l">Phone (optional)<input class="ft-in" id="l-p" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label></div>'+
+ '<button type="button" class="btn" id="l-add">Udhaar jodo</button><p class="ft-msg" id="l-m" role="status"></p><div class="ft-list" id="l-l"></div>'+
+ '<p class="ft-small">Ye hisaab sirf is phone ke browser me save hota hai. Browser ka data saaf karoge to ye bhi mit jayega.</p></div>';
+ function wa(x){var d=String(x.phone||"").replace(/\D/g,""),num=d.length===10?"91"+d:(d.length===12&&d.indexOf("91")===0?d:"");
+  var text="नमस्ते "+x.name+" जी, आपका ₹"+x.amt+" उधार बाकी है। कृपया सुविधा अनुसार चुका दीजिए। धन्यवाद।";return "https://wa.me/"+num+"?text="+encodeURIComponent(text)}
+ function render(){var L=ls.get(KEY,[]),due=L.filter(function(x){return !x.paid}).reduce(function(s,x){return s+x.amt},0);
+  $("#l-t").textContent="Rs "+due.toLocaleString("en-IN",{maximumFractionDigits:2});
+  $("#l-l").innerHTML=L.length?L.map(function(x){var has=String(x.phone||"").replace(/\D/g,"").length>=10;
+   return '<div class="ft-item'+(x.paid?" paid":"")+'"><div><b>'+h(x.name)+'</b><div class="ft-small">Rs '+h(x.amt)+(x.phone?' - '+h(x.phone):'')+' - '+h(x.date)+(x.paid?' - Chukta ho gaya':'')+'</div></div><div class="ft-act">'+
+   (x.paid?'':'<a class="btn sm" target="_blank" rel="noopener" href="'+h(wa(x))+'">'+(has?'WhatsApp se yaad dilao':'WhatsApp kholo (number nahi diya)')+'</a>')+
+   '<button type="button" class="btn ghost sm" data-a="paid" data-id="'+h(x.id)+'">'+(x.paid?'Wapas baaki karo':'Chukta ho gaya')+'</button><button type="button" class="btn ghost sm" data-a="del" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi udhaar nahi joda. Upar se naam aur rakam daaliye.</p>'}
+ $("#l-add").onclick=function(){var m=$("#l-m"),name=$("#l-n").value.trim(),amt=parseFloat($("#l-a").value.replace(",",".")),ph=$("#l-p").value.trim(),d=ph.replace(/\D/g,"");
+  if(!name){say(m,"Naam daaliye.");return}
+  if(!(amt>0)||amt>10000000){say(m,"Rakam sahi daaliye (0 se zyada).");return}
+  if(ph&&!(d.length===10||(d.length===12&&d.indexOf("91")===0))){say(m,"Phone number 10 anko ka hona chahiye, ya khali chhodiye.");return}
+  var L=ls.get(KEY,[]);L.unshift({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,amt:Math.round(amt*100)/100,phone:ph,date:new Date().toLocaleDateString("en-IN"),paid:false});
+  if(!ls.set(KEY,L)){say(m,"Save nahi ho paaya. Private mode band karke dobara try kijiye.");return}
+  $("#l-n").value="";$("#l-a").value="";$("#l-p").value="";say(m,"Jod diya.",true);render()};
+ $("#l-l").onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)return;var L=ls.get(KEY,[]),id=b.dataset.id;
+  if(b.dataset.a==="del"){if(!confirm("Is entry ko hatana hai?"))return;L=L.filter(function(x){return x.id!==id})}
+  else L.forEach(function(x){if(x.id===id)x.paid=!x.paid});ls.set(KEY,L);render()};
+ render();
+}
+
+/* ---------- 4. Bolkar likho (speech to text) ---------- */
+function toolSTT(el){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,$=function(s){return el.querySelector(s)};
+ if(!SR){el.innerHTML='<p class="ft-msg err">Ye browser bol kar likhna support nahi karta. Android par Google Chrome kholiye aur is page ko wahan chalaiye.</p>';return {}}
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Bhasha<select class="ft-in" id="s-l"><option value="hi-IN">Hindi (hi-IN)</option><option value="en-IN">English India (en-IN)</option></select></label>'+
+ '<div class="ft-act"><button type="button" class="btn" id="s-go">Bolna shuru karo</button><button type="button" class="btn ghost" id="s-stop" disabled>Roko</button></div>'+
+ '<p class="ft-msg" id="s-m" role="status"></p><textarea class="ft-in" id="s-t" placeholder="Yahan aapka bola hua text aayega. Aap ise badal bhi sakte ho."></textarea><p class="ft-small" id="s-i" aria-live="polite"></p>'+
+ '<div class="ft-act"><button type="button" class="btn ghost" id="s-cp">Copy karo</button><button type="button" class="btn ghost" id="s-cl">Saaf karo</button></div>'+
+ '<p class="ft-small">Chrome ki speech service internet se chalti hai, isliye net chahiye. Pehli baar mic ki permission maangi jayegi.</p></div>';
+ var rec=null,want=false,ta=$("#s-t");
+ function ui(){$("#s-go").disabled=want;$("#s-stop").disabled=!want}
+ function start(){rec=new SR();rec.lang=$("#s-l").value;rec.continuous=true;rec.interimResults=true;
+  rec.onresult=function(e){var interim="";for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal){ta.value=(ta.value+" "+r[0].transcript).trim()}else interim+=r[0].transcript}$("#s-i").textContent=interim?("Sun raha hoon: "+interim):""};
+  rec.onerror=function(e){var M={"not-allowed":"Mic ki permission band hai. Address bar ka lock icon dabaiye, Permissions me Microphone ko Allow kijiye.","service-not-allowed":"Is browser me speech service band hai. Chrome use kijiye.","no-speech":"Awaaz nahi suni. Mic ke paas bolkar dobara try kijiye.","network":"Internet chahiye. Net on karke dobara try kijiye.","audio-capture":"Mic nahi mila. Mic connect hai ya nahi dekhiye."};
+   if(e.error==="aborted")return;if(e.error!=="no-speech"){want=false;ui()}say($("#s-m"),M[e.error]||("Dikkat aayi: "+e.error))};
+  rec.onend=function(){if(want){try{rec.start()}catch(_){want=false;ui()}}else{ui();$("#s-i").textContent=""}};
+  want=true;try{rec.start();say($("#s-m"),"Sun raha hoon... bolna shuru kijiye.",true)}catch(err){want=false;say($("#s-m"),"Shuru nahi ho paaya. Page dobara kholiye.")}ui()}
+ $("#s-go").onclick=start;
+ $("#s-stop").onclick=function(){want=false;try{rec.stop()}catch(_){}ui();say($("#s-m"),"Ruk gaya.",true)};
+ $("#s-cp").onclick=function(){if(!ta.value.trim()){say($("#s-m"),"Copy karne ke liye pehle kuch likha hona chahiye.");return}
+  if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){say($("#s-m"),"Copy ho gaya.",true)},function(){ta.select();say($("#s-m"),"Text select ho gaya, ab copy dabaiye.")})};
+ $("#s-cl").onclick=function(){ta.value="";$("#s-i").textContent=""};
+ return {stop:function(){want=false;try{rec&&rec.stop()}catch(_){}}};
+}
+
+/* ---------- 5. Text ko awaaz (text to speech) ---------- */
+function toolTTS(el){
+ var $=function(s){return el.querySelector(s)};
+ if(!("speechSynthesis" in window)){el.innerHTML='<p class="ft-msg err">Ye browser text ko awaaz me nahi badal sakta. Chrome (Android) ya Safari (iPhone) use kijiye.</p>';return {}}
+ el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="t-t" placeholder="Yahan text likhiye ya paste kijiye..."></textarea>'+
+ '<div class="ft-row"><label class="ft-l">Bhasha<select class="ft-in" id="t-l"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></label><label class="ft-l">Awaaz<select class="ft-in" id="t-v"></select></label></div>'+
+ '<label class="ft-l">Raftaar: <span id="t-sv">1.0</span>x<input type="range" id="t-s" min="0.5" max="1.5" step="0.1" value="1"></label>'+
+ '<div class="ft-act"><button type="button" class="btn" id="t-go">Suno</button><button type="button" class="btn ghost" id="t-stop">Roko</button></div><p class="ft-msg" id="t-m" role="status"></p>'+
+ '<p class="ft-small">Hindi awaaz ke liye phone me Hindi voice install honi chahiye (Settings, Language, Text-to-speech output).</p></div>';
+ function voices(){var vs=speechSynthesis.getVoices(),pre=$("#t-l").value.slice(0,2),l=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(pre)===0});
+  $("#t-v").innerHTML=l.length?l.map(function(v){return '<option value="'+h(v.name)+'">'+h(v.name)+' ('+h(v.lang)+')</option>'}).join(""):'<option value="">Default awaaz</option>';
+  if(!l.length)say($("#t-m"),pre==="hi"?"Is phone me Hindi voice nahi mili. Settings me Hindi text-to-speech voice install kijiye.":"Is bhasha ki awaaz nahi mili. Default awaaz chalegi.");else $("#t-m").textContent=""}
+ voices();speechSynthesis.onvoiceschanged=voices;$("#t-l").onchange=voices;
+ $("#t-s").oninput=function(e){$("#t-sv").textContent=(+e.target.value).toFixed(1)};
+ $("#t-go").onclick=function(){var t=$("#t-t").value.trim();if(!t){say($("#t-m"),"Pehle kuch text likhiye.");return}
+  speechSynthesis.cancel();var vs=speechSynthesis.getVoices(),name=$("#t-v").value,parts=[],cur="";
+  sents(t).forEach(function(s){if((cur+" "+s).length>180){if(cur)parts.push(cur);cur=s}else cur=(cur+" "+s).trim()});if(cur)parts.push(cur);
+  parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p);u.lang=$("#t-l").value;u.rate=+$("#t-s").value;var v=vs.filter(function(x){return x.name===name})[0];if(v)u.voice=v;speechSynthesis.speak(u)});
+  say($("#t-m"),"Chal raha hai...",true)};
+ $("#t-stop").onclick=function(){speechSynthesis.cancel();say($("#t-m"),"Ruk gaya.",true)};
+ return {stop:function(){speechSynthesis.cancel()}};
+}
+
+/* ---------- 6. Notes se quiz ---------- */
+function toolQuiz(el){
+ var $=function(s){return el.querySelector(s)};
+ el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="z-t" placeholder="Apne notes yahan paste kijiye (kam se kam 2 poore vakya)..."></textarea><button type="button" class="btn" id="z-go">Quiz banao</button><p class="ft-msg" id="z-m" role="status"></p><ol class="ft-list ft-q" id="z-l"></ol></div>';
+ $("#z-go").onclick=function(){var m=$("#z-m"),S=sents($("#z-t").value).filter(function(s){return s.length>=20&&Array.from(s.matchAll(WORD)).length>=4});
+  if(S.length<2){say(m,"Quiz ke liye kam se kam 2 poore vakya (20+ akshar, 4+ shabd) likhiye.");$("#z-l").innerHTML="";return}
+  var pick=S.length>8?Array.from({length:8},function(_,i){return S[Math.floor(i*S.length/8)]}):S;
+  $("#z-l").innerHTML=pick.map(function(s,i){var best=null;Array.from(s.matchAll(WORD)).forEach(function(w){if(!best||lenG(w[0])>lenG(best[0]))best=w});
+   var q=s.slice(0,best.index)+"_____"+s.slice(best.index+best[0].length);
+   return '<li class="ft-item ft-qi"><div><b>Sawal '+(i+1)+'</b><p>'+h(q)+'</p><p class="ft-ans" hidden>Jawab: <b>'+h(best[0])+'</b></p></div><button type="button" class="btn ghost sm" data-a="ans">Jawab dekhiye</button></li>'}).join("");
+  say(m,pick.length+" sawal ban gaye. Pehle khud sochiye, phir jawab dekhiye.",true)};
+ $("#z-l").onclick=function(e){var b=e.target.closest('button[data-a="ans"]');if(!b)return;var a=b.parentNode.querySelector(".ft-ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Jawab dekhiye":"Jawab chhupao"};
+}
+
+/* ---------- 7. Chhota saar (extractive summary) ---------- */
+function toolSummary(el){
+ var $=function(s){return el.querySelector(s)};
+ el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="m-t" placeholder="Lamba text yahan paste kijiye (Hindi ya English)..."></textarea><label class="ft-l">Kitne vakya ka saar chahiye<select class="ft-in" id="m-n"><option value="3">3 vakya</option><option value="5" selected>5 vakya</option><option value="7">7 vakya</option></select></label><button type="button" class="btn" id="m-go">Saar banao</button><p class="ft-msg" id="m-m" role="status"></p><div id="m-o" hidden><p class="ft-sum" id="m-s"></p><button type="button" class="btn ghost" id="m-cp">Copy karo</button></div><p class="ft-small">Ye tool sabse zaroori shabdon ke hisaab se asli vakya chunta hai. Ye naye vakya nahi likhta.</p></div>';
+ $("#m-go").onclick=function(){var m=$("#m-m"),S=sents($("#m-t").value),n=+$("#m-n").value;
+  if(S.length<2){say(m,"Saar ke liye kam se kam 2 vakya paste kijiye.");$("#m-o").hidden=true;return}
+  var freq={};S.forEach(function(s){words(s).forEach(function(w){if(!STOP.has(w)&&lenG(w)>1)freq[w]=(freq[w]||0)+1})});
+  var sc=S.map(function(s,i){var ws=words(s).filter(function(w){return !STOP.has(w)&&lenG(w)>1}),t=ws.reduce(function(a,w){return a+(freq[w]||0)},0);return {i:i,s:s,v:ws.length?t/Math.sqrt(ws.length):0}});
+  var top=sc.slice().sort(function(a,b){return b.v-a.v||a.i-b.i}).slice(0,Math.min(n,S.length)).sort(function(a,b){return a.i-b.i});
+  $("#m-s").textContent=top.map(function(x){return x.s}).join(" ");$("#m-o").hidden=false;
+  say(m,"Asli "+S.length+" vakya me se "+top.length+" vakya ka saar.",true)};
+ $("#m-cp").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("#m-s").textContent).then(function(){say($("#m-m"),"Copy ho gaya.",true)},function(){say($("#m-m"),"Copy nahi hua. Text ko dabakar select karke copy kijiye.")})};
+}
+
+/* ---------- 8. Last date yaad dilao ---------- */
+function toolDeadline(el){
+ var KEY="gt_ft_deadlines",$=function(s){return el.querySelector(s)},timer=null,canN="Notification" in window;
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Kis cheez ki last date?<input class="ft-in" id="d-n" maxlength="60" placeholder="jaise Form bharne ki last date"></label><label class="ft-l">Date aur samay<input class="ft-in" id="d-d" type="datetime-local"></label>'+
+ '<button type="button" class="btn" id="d-add">Jodo</button><p class="ft-msg" id="d-m" role="status"></p><div class="ft-act" id="d-nb"></div><div class="ft-list" id="d-l"></div>'+
+ '<p class="ft-small">Reminder tabhi aayega jab ye page browser me khula ho. Page band hone par notification nahi aayega.</p></div>';
+ function left(ts){var d=ts-Date.now();if(d<=0)return "Nikal gaya";var days=Math.floor(d/864e5),hr=Math.floor(d%864e5/36e5),mn=Math.floor(d%36e5/6e4);return days+" din "+hr+" ghante "+mn+" min baaki"}
+ function render(){var L=ls.get(KEY,[]).sort(function(a,b){return a.ts-b.ts});
+  $("#d-l").innerHTML=L.length?L.map(function(x){var gone=x.ts<=Date.now(),soon=!gone&&x.ts-Date.now()<864e5;return '<div class="ft-item'+(gone?" paid":"")+(soon?" soon":"")+'"><div><b>'+h(x.name)+'</b><div class="ft-small">'+h(new Date(x.ts).toLocaleString("en-IN"))+'</div></div><div class="ft-act"><span class="ft-cd">'+h(left(x.ts))+'</span><button type="button" class="btn ghost sm" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi last date nahi jodi.</p>'}
+ function nb(){var b=$("#d-nb");if(!canN){b.innerHTML='<p class="ft-small">Ye browser notification support nahi karta. Countdown phir bhi chalega.</p>';return}
+  var p=Notification.permission;b.innerHTML=p==="granted"?'<p class="ft-small">Notification chalu hai. 24 ghante se kam bachne par yaad dilayenge.</p>':p==="denied"?'<p class="ft-small">Notification band hai. Browser settings me Site settings, Notifications me Allow kijiye.</p>':'<button type="button" class="btn ghost" id="d-pm">Reminder notification allow karo</button>';
+  var pm=$("#d-pm");if(pm)pm.onclick=function(){Promise.resolve(Notification.requestPermission()).then(nb)}}
+ function tick(){var L=ls.get(KEY,[]),ch=false;L.forEach(function(x){var d=x.ts-Date.now();if(d>0&&d<864e5&&!x.notified&&canN&&Notification.permission==="granted"){try{new Notification("Last date paas hai",{body:x.name+": "+left(x.ts)});x.notified=true;ch=true}catch(_){x.notified=true;ch=true;say($("#d-m"),"Yaad rakhiye: "+x.name+" me 24 ghante se kam bache hain. (Is browser me pop-up notification nahi chalta.)")}}});if(ch)ls.set(KEY,L);render()}
+ $("#d-add").onclick=function(){var m=$("#d-m"),name=$("#d-n").value.trim(),ts=new Date($("#d-d").value).getTime();
+  if(!name){say(m,"Naam likhiye.");return}if(!$("#d-d").value||isNaN(ts)){say(m,"Date aur samay chuniye.");return}if(ts<=Date.now()){say(m,"Ye samay nikal chuka hai. Aage ki date chuniye.");return}
+  var L=ls.get(KEY,[]);L.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,ts:ts,notified:false});if(!ls.set(KEY,L)){say(m,"Save nahi ho paaya. Private mode band karke try kijiye.");return}
+  $("#d-n").value="";say(m,"Jod diya.",true);tick()};
+ $("#d-l").onclick=function(e){var b=e.target.closest("button[data-id]");if(!b)return;ls.set(KEY,ls.get(KEY,[]).filter(function(x){return x.id!==b.dataset.id}));render()};
+ nb();tick();timer=setInterval(tick,30000);
+ return {stop:function(){clearInterval(timer)},resume:function(){clearInterval(timer);timer=setInterval(tick,30000);tick()}};
+}
+
+/* ---------- 9. FAQ bot builder ---------- */
+function faqMatch(faqs,query){
+ var stop="है हैं का की के में से को और पर यह वह था थी थे एक भी कि तो ही नहीं या जो इस उस कर the is are was a an of to in and for on with as by at it this that be or from kya kaise kab kahan kitna hai ka ki ke".split(" ");
+ var W=/[\p{L}\p{M}\p{N}]+/gu;
+ function tok(t){return (String(t).toLowerCase().match(W)||[]).filter(function(w){return stop.indexOf(w)<0&&w.length>1})}
+ var qt=tok(query);if(!qt.length)return null;
+ var best=null,bs=0;
+ for(var i=0;i<faqs.length;i++){var ft=tok(faqs[i].q),at=tok(faqs[i].a),hit=0,ah=0;
+  qt.forEach(function(w){if(ft.indexOf(w)>=0)hit++;else if(at.indexOf(w)>=0)ah++});
+  var score=(hit+ah*0.4)/Math.sqrt(qt.length*Math.max(ft.length,1));
+  if(hit>0&&score>bs){bs=score;best=faqs[i]}}
+ return bs>=0.3?best:null;
+}
+function toolFaq(el){
+ var $=function(s){return el.querySelector(s)},faqs=[],KEY="gt_ft_faq";
+ var sample="Dukaan kab khulti hai? | Hum subah 9 baje se raat 9 baje tak khule rehte hain.\nHome delivery milti hai? | Haan, 3 km ke andar muft home delivery milti hai.\nPayment kaise karein? | Aap UPI, cash ya card se payment kar sakte hain.";
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Dukaan ka naam<input class="ft-in" id="f-s" maxlength="40" placeholder="jaise Sharma General Store"></label>'+
+ '<label class="ft-l">Sawal | Jawab (har line me ek jodi)<textarea class="ft-in" id="f-t" placeholder="Sawal | Jawab"></textarea></label>'+
+ '<label class="ft-l">Jab jawab na mile to kya bole<input class="ft-in" id="f-f" maxlength="120" value="Maaf kijiye, iska jawab mere paas nahi hai. Kripya seedha dukaan se sampark kijiye."></label>'+
+ '<div class="ft-act"><button type="button" class="btn" id="f-go">Bot taiyaar karo</button><button type="button" class="btn ghost" id="f-ex">Namoona bharo</button></div><p class="ft-msg" id="f-m" role="status"></p>'+
+ '<div id="f-o" hidden><div class="ft-chat" id="f-c" aria-live="polite"></div><div class="ft-row ft-send"><input class="ft-in" id="f-q" placeholder="Bot se kuch poochiye..."><button type="button" class="btn" id="f-sd">Bhejo</button></div><button type="button" class="btn ghost" id="f-dl">faq-bot.html download karo</button><p class="ft-small">Download ki hui file bina internet ke chalti hai. Use WhatsApp se bhej sakte ho ya phone me khol sakte ho.</p></div></div>';
+ var saved=ls.get(KEY,null);if(saved){$("#f-t").value=saved.t||"";$("#f-s").value=saved.s||""}
+ function parse(){var out=[],bad=[];$("#f-t").value.split("\n").forEach(function(l,i){if(!l.trim())return;var p=l.indexOf("|");if(p<1){bad.push(i+1);return}var q=l.slice(0,p).trim(),a=l.slice(p+1).trim();if(!q||!a){bad.push(i+1);return}out.push({q:q,a:a})});return {out:out,bad:bad}}
+ function bub(t,me){var d=document.createElement("div");d.className="ft-bub"+(me?" me":"");d.textContent=t;$("#f-c").appendChild(d);$("#f-c").scrollTop=1e6}
+ $("#f-ex").onclick=function(){$("#f-t").value=sample;$("#f-s").value=$("#f-s").value||"Sharma General Store"};
+ $("#f-go").onclick=function(){var m=$("#f-m"),r=parse();
+  if(r.bad.length){say(m,"Line "+r.bad.join(", ")+" me '|' nahi mila ya sawal/jawab khali hai. Aise likhiye: Sawal | Jawab");$("#f-o").hidden=true;return}
+  if(!r.out.length){say(m,"Kam se kam ek line likhiye: Sawal | Jawab");$("#f-o").hidden=true;return}
+  faqs=r.out;ls.set(KEY,{t:$("#f-t").value,s:$("#f-s").value});$("#f-c").innerHTML="";bub("Namaste! "+($("#f-s").value.trim()||"Dukaan")+" me aapka swagat hai. Poochiye, main madad karta hoon.");$("#f-o").hidden=false;say(m,faqs.length+" sawal-jawab ka bot taiyaar hai. Neeche test kijiye.",true)};
+ function ask(){var q=$("#f-q").value.trim();if(!q)return;bub(q,true);$("#f-q").value="";var r=faqMatch(faqs,q);bub(r?r.a:($("#f-f").value.trim()||"Maaf kijiye, iska jawab nahi hai."))}
+ $("#f-sd").onclick=ask;$("#f-q").onkeydown=function(e){if(e.key==="Enter")ask()};
+ $("#f-dl").onclick=function(){var shop=$("#f-s").value.trim()||"Dukaan",fb=$("#f-f").value.trim()||"Maaf kijiye, iska jawab nahi hai.";
+  var data=JSON.stringify({faqs:faqs,shop:shop,fb:fb}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  var html='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(shop)+' - FAQ Bot</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f2f8ee;color:#12210f}main{max-width:560px;margin:auto;padding:14px}h1{font-size:20px}#c{display:grid;gap:8px;align-content:start;min-height:50vh;max-height:60vh;overflow:auto;padding:10px;background:#fff;border-radius:16px;border:1px solid #d9e8cc}.b{padding:10px 12px;border-radius:14px;background:#eef6e6;max-width:86%}.m{justify-self:end;background:#b8f060}form{display:flex;gap:8px;margin-top:10px}input{flex:1;min-height:46px;padding:0 12px;border-radius:14px;border:1px solid #cfe0c0;font:inherit}button{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#7ed321;font:inherit;font-weight:700}</style></head><body><main><h1 id="t"></h1><div id="c"></div><form id="f"><input id="q" placeholder="Apna sawal likhiye..." autocomplete="off"><button>Bhejo</button></form></main><script>var D='+data+';'+faqMatch.toString()+';var c=document.getElementById("c");document.getElementById("t").textContent=D.shop;function b(t,m){var d=document.createElement("div");d.className="b"+(m?" m":"");d.textContent=t;c.appendChild(d);c.scrollTop=1e6}b("Namaste! "+D.shop+" me aapka swagat hai. Poochiye, main madad karta hoon.");document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("q"),q=i.value.trim();if(!q)return;b(q,1);i.value="";var r=faqMatch(D.faqs,q);b(r?r.a:D.fb)};<\/script></body></html>';
+  var u=URL.createObjectURL(new Blob([html],{type:"text/html"}));save(u,"faq-bot.html");setTimeout(function(){URL.revokeObjectURL(u)},4000)};
+}
+
+/* ---------- 10. Product poster maker ---------- */
+function toolPoster(el){
+ var $=function(s){return el.querySelector(s)},img=null;
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Product ki photo<input class="ft-in" type="file" id="p-f" accept="image/*"></label><label class="ft-l">Product ka naam<input class="ft-in" id="p-n" maxlength="40" placeholder="jaise Desi Ghee 1 kg"></label>'+
+ '<div class="ft-row"><label class="ft-l">Keemat (Rs)<input class="ft-in" id="p-p" inputmode="decimal" maxlength="9" placeholder="jaise 499"></label><label class="ft-l">WhatsApp number<input class="ft-in" id="p-w" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label></div>'+
+ '<canvas id="p-c" class="ft-prev" width="1080" height="1080" aria-label="Poster preview"></canvas><button type="button" class="btn" id="p-d">Poster download karo (PNG)</button><p class="ft-msg" id="p-m" role="status"></p></div>';
+ function rr(g,x,y,w,h2,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h2,r);g.arcTo(x+w,y+h2,x,y+h2,r);g.arcTo(x,y+h2,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+ function draw(){var c=$("#p-c"),g=c.getContext("2d");c.width=1080;c.height=1080;var gr=g.createLinearGradient(0,0,1080,1080);gr.addColorStop(0,"#0f3d2e");gr.addColorStop(1,"#1d7a4a");g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+  g.save();rr(g,60,60,960,620,36);g.clip();g.fillStyle="#e9f5df";g.fillRect(60,60,960,620);
+  if(img){var s=Math.max(960/img.naturalWidth,620/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;g.drawImage(img,60+(960-dw)/2,60+(620-dh)/2,dw,dh)}
+  else{g.fillStyle="#3b6b4a";g.font="600 40px sans-serif";g.textAlign="center";g.fillText("Photo yahan aayegi",540,380)}g.restore();
+  var name=$("#p-n").value.trim()||"Product ka naam",size=88;g.textAlign="center";g.fillStyle="#fff";
+  do{g.font="800 "+size+"px 'Playfair Display',Georgia,serif";size-=4}while(g.measureText(name).width>940&&size>28);g.fillText(name,540,790,940);
+  var pr=$("#p-p").value.trim();if(pr){var txt="Rs "+pr;g.font="800 72px sans-serif";var tw=g.measureText(txt).width+80;rr(g,540-tw/2,830,tw,104,52);g.fillStyle="#c8ff3d";g.fill();g.fillStyle="#0d2a1c";g.fillText(txt,540,906)}
+  var wa=$("#p-w").value.trim();if(wa){g.fillStyle="#fff";g.font="600 44px sans-serif";g.fillText("WhatsApp par order karein: "+wa,540,1012,980)}}
+ el.addEventListener("input",draw);
+ $("#p-f").onchange=async function(e){var f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){say($("#p-m"),"Ye file photo nahi hai. JPG ya PNG chuniye.");return}
+  try{img=await readImg(f);say($("#p-m"),"",true);draw()}catch(_){say($("#p-m"),"Ye photo khul nahi paayi. Dusri photo try kijiye.")}};
+ $("#p-d").onclick=function(){var m=$("#p-m");if(!img){say(m,"Pehle product ki photo chuniye.");return}if(!$("#p-n").value.trim()){say(m,"Product ka naam daaliye.");return}
+  $("#p-c").toBlob(function(b){if(!b){say(m,"Poster nahi ban paaya. Chhoti photo try kijiye.");return}var u=URL.createObjectURL(b);save(u,"poster-1080.png");setTimeout(function(){URL.revokeObjectURL(u)},4000);say(m,"Poster download ho gaya.",true)},"image/png")};
+ draw();
+}
+
+/* ---------- page shell ---------- */
+var TL=[
+ {t:"Sarkari photo resizer",d:"Photo ko size aur KB limit me badlo",i:"image",f:toolPhoto},
+ {t:"UPI QR maker",d:"Dukaan ka UPI QR banao",i:"qr",f:toolQR},
+ {t:"Munshi hisaab",d:"Udhaar ka hisaab aur reminder",i:"book",f:toolLedger},
+ {t:"Bolkar likho",d:"Bolo, text ban jayega",i:"mic",f:toolSTT},
+ {t:"Text ko awaaz",d:"Likha hua text sunaiye",i:"speaker",f:toolTTS},
+ {t:"Notes se quiz",d:"Notes se sawal banao",i:"help",f:toolQuiz},
+ {t:"Chhota saar",d:"Lamba text, chhota saar",i:"list",f:toolSummary},
+ {t:"Last date yaad dilao",d:"Countdown aur reminder",i:"clock",f:toolDeadline},
+ {t:"FAQ bot builder",d:"Sawal-jawab ka bot banao",i:"agent",f:toolFaq},
+ {t:"Product poster maker",d:"1080x1080 poster banao",i:"camera",f:toolPoster}];
+var cur=null,icon=function(k){try{return I(k)}catch(e){return ""}};
+Q("#ftg").innerHTML=TL.map(function(x,n){return '<button type="button" class="ftb" data-n="'+n+'" aria-pressed="false"><span class="ic">'+icon(x.i)+'</span><b>'+h(x.t)+'</b><small>'+h(x.d)+'</small></button>'}).join("");
+function open(n){if(cur&&cur.stop){try{cur.stop()}catch(e){}}
+ Q("#ftp").innerHTML='<h3>'+h(TL[n].t)+'</h3><p class="ft-small">Rule-based tool hai, AI model nahi. Ye aapke phone par chalta hai.</p><div id="ft-body"></div>';
+ cur=TL[n].f(Q("#ft-body"))||{};
+ root.querySelectorAll(".ftb").forEach(function(b){var on=+b.dataset.n===n;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+Q("#ftg").onclick=function(e){var b=e.target.closest(".ftb");if(!b)return;open(+b.dataset.n);Q("#ftp").scrollIntoView({behavior:"smooth",block:"start"})};
+window.addEventListener("hashchange",function(){if(location.hash!=="#freetools"){if(cur&&cur.stop){try{cur.stop()}catch(e){}}}else if(cur&&cur.resume){cur.resume()}});
+open(0);
+})();
+
 addEventListener("hashchange",render);render();
 $("#mods").onclick=e=>{const b=e.target.closest(".mc");if(!b)return;openTool(b.dataset.k,b.dataset.n,b.dataset.n)};
 const SUF={Cinematic:"cinematic lighting, film grain, shallow depth of field",Anime:"anime style, vibrant colors, clean line art",Product:"studio product shot, soft shadows, clean background",Portrait:"natural skin texture, soft window light, 85mm lens","3D":"3D render, soft global illumination, clean materials",Minimal:"minimal composition, negative space, calm palette"};
@@ -1001,7 +1345,7 @@ window.adGo=(c,n)=>{openTool(c,n,n)};
 const PS=[...Object.values(IMG),...Object.values(ADIMG)];
 const mt=a=>'<div class="mt">'+a.concat(a).map(u=>`<img src="${u}" alt="" decoding="async">`).join("")+"</div>";
 $("#mr1").innerHTML=mt(PS.slice(0,13));$("#mr2").innerHTML=mt(PS.slice(12));
-const BN=[["Image Studio","image","Text to Image","Turn words into photoreal images with FLUX models.","image"],["Video Studio","video","Text to Video","Cinematic clips from a prompt or a photo.","video"],["Audio Studio","audio","Voiceover","Speak any text, in English or Hindi.","audio"],["Chat & Code","chat","AI Chat","Ask anything and get code written.","chat"],["Agents","agents","Automations","Build n8n-style workflows.","flow"],["My Files","files","Upscale","Every generation, saved to your account.","layers"]];
+BIMG.freetools=BIMG.files||BIMG.chat;const BN=[["Image Studio","image","Text to Image","Turn words into photoreal images with FLUX models.","image"],["Video Studio","video","Text to Video","Cinematic clips from a prompt or a photo.","video"],["Audio Studio","audio","Voiceover","Speak any text, in English or Hindi.","audio"],["Chat & Code","chat","AI Chat","Ask anything and get code written.","chat"],["Agents","agents","Automations","Build n8n-style workflows.","flow"],["My Files","files","Upscale","Every generation, saved to your account.","layers"],["Free Tools","freetools","Free","10 muft tools jo seedha phone par chalte hain.","bolt"]];
 $("#bento").innerHTML=BN.map((b,i)=>`<a class="bt b${i}" href="#${b[1]}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.08) 62%),url(${BIMG[b[1]]||""})"><span class="bi">${I(b[4])}</span><h3>${b[0].replace("&","&amp;")}</h3><p>${b[3]}</p><span class="bgo">Open ${I("arrow")}</span></a>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll("section .wrap>*").forEach(e=>{e.classList.add("rv");io.observe(e)});
