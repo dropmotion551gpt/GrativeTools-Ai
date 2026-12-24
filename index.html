@@ -416,6 +416,21 @@ header[hidden],section[hidden],div[hidden].wrap,.marq[hidden]{display:none!impor
 #freetools .ft-bub.me{justify-self:end;background:var(--acc);color:#10210b}
 #freetools .ft-send{grid-template-columns:1fr auto}
 #freetools :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+#freetools .ft-top{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:14px}
+#freetools .ft-cats{display:flex;gap:8px;flex-wrap:wrap}
+#freetools .ft-cats button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-weight:600}
+#freetools .ft-cats button.on{background:var(--acc);color:#10210b;border-color:transparent}
+#freetools .ftb[hidden]{display:none}
+#freetools .ft-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#freetools .ft-opt{justify-content:flex-start;text-align:left;white-space:normal;height:auto;min-height:46px;padding:8px 12px}
+#freetools .ft-opt.ok{border-color:#2fbf71;background:rgba(47,191,113,.2)}
+#freetools .ft-opt.no{border-color:#e5484d;background:rgba(229,72,77,.18)}
+#freetools .ft-qb{flex:1;min-width:0}
+#freetools .ft-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc2);margin-left:6px}
+#freetools .ft-file{cursor:pointer}
+#freetools .ft-sum{white-space:pre-line}
+@media(max-width:520px){#freetools .ft-opts{grid-template-columns:1fr}}
+
 
 .mpop{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));max-height:64vh;z-index:90;background:var(--bg2)!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 30px 80px rgba(0,0,0,.6)}
 #studio[data-m="Image"] .outw{min-height:140px}
@@ -582,8 +597,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <section id="files"><div class="wrap"><h2>My Files</h2><p class="sub">Everything you generate with this account, with its model and date.</p>
 <div class="chips" id="ft2"><button class="on" data-k="all">All</button><button data-k="image">Images</button><button data-k="video">Videos</button><button data-k="audio">Audio</button></div>
 <div class="fgrid" id="fl2"></div></div></section>
-<section id="freetools"><div class="wrap"><div class="rv"><h2>Free Tools</h2><p class="sub">10 muft tools jo seedha aapke phone par chalte hain. Koi paisa ya API nahi lagta.</p></div>
-<p class="ftnote">Ye tools rule-based hain aur aapke device par chalte hain. Ye AI model nahi hain. Aapka data kisi server par nahi jaata. Ledger, reminders aur FAQ sirf is phone ke browser me save hote hain.</p>
+<section id="freetools"><div class="wrap"><div class="rv"><h2>Free Tools</h2><p class="sub">15 muft tools jo seedha aapke phone par chalte hain. Koi paisa ya API nahi lagta.</p></div>
+<p class="ftnote">Ye tools rule-based hain aur aapke device par chalte hain. Ye AI model nahi hain. Aapka data kisi server par nahi jaata. Hisaab, reminders aur FAQ sirf is phone ke browser me save hote hain.</p>
+<div class="ft-top"><div class="ft-cats" id="ftc" role="group" aria-label="Tools ki shreni"></div><a class="btn ghost sm" id="ft-share" target="_blank" rel="noopener">WhatsApp par share karo</a></div>
 <div class="ftg" id="ftg"></div><div class="ftp" id="ftp" tabindex="-1"></div></div></section>
 
 <section id="upscale"><div class="wrap"><h2>Upscale to 2K or 4K</h2><p class="sub">Enlarge a photo on your device. Nothing is uploaded, and it is free.</p>
@@ -1006,7 +1022,7 @@ fetch((window.GT_API||"")+"/models").then(r=>r.json()).then(d=>{AVL=d.avail||{};
  if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".btn:not(.sm)");document.querySelectorAll(".btn.mg2").forEach(x=>{if(x!==b){x.style.setProperty("--tx","0px");x.style.setProperty("--ty","0px");x.classList.remove("mg2")}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add("mg2");b.style.setProperty("--tx",((e.clientX-r.left-r.width/2)*.18)+"px");b.style.setProperty("--ty",((e.clientY-r.top-r.height/2)*.28)+"px")});
  let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty("--sy",Math.min(scrollY,600));tk=false})},{passive:true});
 })();
-/* ===== Free Tools (#freetools): 10 rule-based tools, all run on the device ===== */
+/* ===== Free Tools (#freetools): 15 rule-based tools, all run on the device ===== */
 (function(){
 "use strict";
 var root=document.getElementById("freetools");if(!root)return;
@@ -1015,23 +1031,38 @@ var h=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 var ls={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 var say=function(el,t,ok){el.textContent=t;el.className="ft-msg "+(ok?"ok":"err")};
 var save=function(url,name){var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+var saveBlob=function(b,name){var u=URL.createObjectURL(b);save(u,name);setTimeout(function(){URL.revokeObjectURL(u)},4000)};
+var savePng=function(c,name,m){c.toBlob(function(b){if(!b){if(m)say(m,"File nahi ban paayi. Chhoti photo ya kam text se try kijiye.");return}saveBlob(b,name);if(m)say(m,"Download ho gaya.",true)},"image/png")};
 var readImg=function(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);res(i)};i.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};i.src=u})};
 var WORD=/[\p{L}\p{M}\p{N}]+/gu;
 var STOP=new Set("है हैं का की के में से को और पर यह वह था थी थे एक भी कि तो ही नहीं या जो इस उस कर the is are was were a an of to in and for on with as by at it this that be or from".split(" "));
 var sents=function(t){return String(t).split(/\n+/).reduce(function(a,l){return a.concat(l.match(/[^।.!?]+[।.!?]*/g)||[])},[]).map(function(s){return s.trim()}).filter(function(s){return s.length>1})};
 var words=function(t){return String(t).toLowerCase().match(WORD)||[]};
 var lenG=function(w){return Array.from(w).length};
+var inr=function(n){return "₹"+(+n).toLocaleString("en-IN",{maximumFractionDigits:2})};
+var phone91=function(p){var d=String(p||"").replace(/\D/g,"");return d.length===10?"91"+d:(d.length===12&&d.indexOf("91")===0?d:"")};
+var copyText=function(t,m){if(!t){say(m,"Copy karne ke liye kuch hona chahiye.");return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say(m,"Copy ho gaya.",true)},function(){say(m,"Copy nahi hua. Text ko dabakar select karke copy kijiye.")});else say(m,"Is browser me copy nahi chalta. Text ko dabakar select karke copy kijiye.")};
+function rr(g,x,y,w,h2,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h2,r);g.arcTo(x+w,y+h2,x,y+h2,r);g.arcTo(x,y+h2,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fitText(g,text,weight,maxPx,minPx,maxW,fam){var s=maxPx;do{g.font=weight+" "+s+"px "+(fam||"sans-serif");s-=4}while(g.measureText(text).width>maxW&&s>minPx);return s+4}
+var THEMES={hara:{n:"Hara",a:"#0f3d2e",b:"#1d7a4a",acc:"#c8ff3d",pill:"#0d2a1c"},neela:{n:"Neela",a:"#0b2a5b",b:"#1b5fd1",acc:"#ffd84d",pill:"#14161c"},laal:{n:"Laal",a:"#5b0b14",b:"#c4262e",acc:"#ffe27a",pill:"#3a0a0e"},kaala:{n:"Kaala-sunehri",a:"#0b0b0b",b:"#2c2c2c",acc:"#e6b84a",pill:"#111111"}};
+var themeOpts=function(){return Object.keys(THEMES).map(function(k){return '<option value="'+k+'">'+THEMES[k].n+'</option>'}).join("")};
+var bgGrad=function(g,W,H,t){var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,t.a);gr.addColorStop(1,t.b);g.fillStyle=gr;g.fillRect(0,0,W,H)};
+
+/* QR helpers (library loads from cdnjs only when needed) */
+function loadQR(){return new Promise(function(res,rej){if(window.qrcode)return res(window.qrcode);var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";s.async=true;var to=setTimeout(function(){rej(new Error("timeout"))},12000);s.onload=function(){clearTimeout(to);window.qrcode?res(window.qrcode):rej(new Error("lib"))};s.onerror=function(){clearTimeout(to);rej(new Error("net"))};document.head.appendChild(s)})}
+async function qrCanvas(text,target){await loadQR();var qr=window.qrcode(0,"M");qr.addData(text);qr.make();var n=qr.getModuleCount(),quiet=4,cell=Math.max(4,Math.floor((target||560)/(n+quiet*2))),S=cell*(n+quiet*2),c=document.createElement("canvas");c.width=c.height=S;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,S,S);g.fillStyle="#000";for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect((k+quiet)*cell,(r+quiet)*cell,cell,cell);return c}
+function qrCard(qc,l1,l2){var S=qc.width,c=document.createElement("canvas");c.width=S;c.height=S+96;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(qc,0,0);g.fillStyle="#111";g.textAlign="center";g.font="700 28px sans-serif";g.fillText(l1,S/2,S+34,S-20);g.font="500 22px sans-serif";g.fillText(l2,S/2,S+70,S-20);return c}
 
 /* ---------- 1. Sarkari photo resizer ---------- */
 function toolPhoto(el){
  var $=function(s){return el.querySelector(s)},outUrl=null;
  el.innerHTML='<div class="ft-form">'+
  '<label class="ft-l">Photo chuniye<input class="ft-in" type="file" id="ph-f" accept="image/*"></label>'+
- '<div class="ft-chips" aria-label="Taiyaar size"><button type="button" class="btn ghost sm" data-p="200x230">200 x 230</button><button type="button" class="btn ghost sm" data-p="413x531">413 x 531 (35x45 mm)</button><button type="button" class="btn ghost sm" data-p="300x300">300 x 300</button><button type="button" class="btn ghost sm" data-p="x">Size khali karo</button></div>'+
+ '<div class="ft-chips" aria-label="Taiyaar size"><button type="button" class="btn ghost sm" data-p="200x230">Photo 200 x 230</button><button type="button" class="btn ghost sm" data-p="413x531">413 x 531 (35x45 mm)</button><button type="button" class="btn ghost sm" data-p="140x60">Signature 140 x 60</button><button type="button" class="btn ghost sm" data-p="300x300">300 x 300</button><button type="button" class="btn ghost sm" data-p="x">Size khali karo</button></div>'+
  '<div class="ft-row"><label class="ft-l">Chaudai (px)<input class="ft-in" id="ph-w" type="number" min="20" max="6000" inputmode="numeric" placeholder="jaise 200"></label><label class="ft-l">Unchai (px)<input class="ft-in" id="ph-h" type="number" min="20" max="6000" inputmode="numeric" placeholder="jaise 230"></label></div>'+
- '<label class="ft-l">Max size (KB)<input class="ft-in" id="ph-k" type="number" min="5" max="5000" inputmode="numeric" value="50"></label>'+
+ '<div class="ft-row"><label class="ft-l">Kam se kam KB (optional)<input class="ft-in" id="ph-n" type="number" min="1" max="5000" inputmode="numeric" placeholder="jaise 20"></label><label class="ft-l">Zyada se zyada KB<input class="ft-in" id="ph-k" type="number" min="5" max="5000" inputmode="numeric" value="50"></label></div>'+
  '<label class="ft-chk"><input type="checkbox" id="ph-c" checked><span>Photo ko size ke hisaab se kaato (crop). Band karne par poori photo safed border ke saath aayegi.</span></label>'+
- '<p class="ft-small">Chaudai aur unchai dono doge to size fix rahega aur sirf quality kam hogi. Dono khali chhodoge to size bhi zaroorat par chhota hoga.</p>'+
+ '<p class="ft-small">Pehle apne form ki shart (size, KB, format) dhyan se padhiye, phir yahan wahi daaliye. Chaudai aur unchai dono doge to size fix rahega. Dono khali chhodoge to size zaroorat par chhota hoga.</p>'+
  '<button type="button" class="btn" id="ph-go">Chhota karo</button><p class="ft-msg" id="ph-m" role="status"></p>'+
  '<div id="ph-o" hidden><img class="ft-prev" id="ph-i" alt="Taiyaar photo"><p class="ft-big2" id="ph-s"></p><button type="button" class="btn" id="ph-d">Download JPEG</button></div></div>';
  el.querySelector(".ft-chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;var p=b.dataset.p.split("x");$("#ph-w").value=p[0]||"";$("#ph-h").value=p[1]||""};
@@ -1039,8 +1070,9 @@ function toolPhoto(el){
   var m=$("#ph-m"),f=$("#ph-f").files[0];
   if(!f){say(m,"Pehle photo chuniye.");return}
   if(!/^image\//.test(f.type)){say(m,"Ye file photo nahi hai. JPG ya PNG chuniye.");return}
-  var w=+$("#ph-w").value||0,hh=+$("#ph-h").value||0,maxKB=+$("#ph-k").value;
-  if(!(maxKB>=5)){say(m,"Max size KB sahi daaliye (kam se kam 5).");return}
+  var w=+$("#ph-w").value||0,hh=+$("#ph-h").value||0,maxKB=+$("#ph-k").value,minKB=+$("#ph-n").value||0;
+  if(!(maxKB>=5)){say(m,"Zyada se zyada KB sahi daaliye (kam se kam 5).");return}
+  if(minKB&&minKB>=maxKB){say(m,"Kam se kam KB, zyada se zyada KB se chhota hona chahiye.");return}
   if((w&&!hh)||(!w&&hh)){say(m,"Chaudai aur unchai dono daaliye, ya dono khali chhodiye.");return}
   if(w&&(w<20||hh<20||w>6000||hh>6000)){say(m,"Size 20 se 6000 px ke beech rakhiye.");return}
   var img;try{img=await readImg(f)}catch(e){say(m,"Ye photo khul nahi paayi. Dusri JPG ya PNG photo try kijiye.");return}
@@ -1057,20 +1089,24 @@ function toolPhoto(el){
   for(var t=0;t<14;t++){out=await best(draw(cw,ch));if(out||fixed)break;cw=Math.round(cw*.85);ch=Math.round(ch*.85);if(cw<40||ch<40)break}
   if(!out){say(m,fixed?("Is "+cw+" x "+ch+" size me "+maxKB+" KB tak nahi aa paaya. KB limit badhaiye ya size chhota kijiye."):"Itni chhoti KB limit me photo nahi aa paayi. KB limit badhaiye.");return}
   if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(out.b);
-  $("#ph-i").src=outUrl;$("#ph-s").textContent="Taiyaar: "+cw+" x "+ch+" px, "+(out.b.size/1024).toFixed(1)+" KB (limit "+maxKB+" KB)";
-  $("#ph-d").onclick=function(){save(outUrl,"photo-"+cw+"x"+ch+".jpg")};$("#ph-o").hidden=false;say(m,"Ho gaya. Neeche download dabaiye.",true)};
+  var kb=out.b.size/1024,low=minKB&&kb<minKB;
+  $("#ph-i").src=outUrl;$("#ph-s").textContent="Taiyaar: "+cw+" x "+ch+" px, "+kb.toFixed(1)+" KB (limit "+(minKB?minKB+" se ":"")+maxKB+" KB)";
+  $("#ph-d").onclick=function(){save(outUrl,"photo-"+cw+"x"+ch+".jpg")};$("#ph-o").hidden=false;
+  if(low)say(m,"Photo "+kb.toFixed(1)+" KB ki bani, ye "+minKB+" KB se kam hai. Zyada pixel wali ya bhari photo chuniye, ya size badhaiye.");else say(m,"Ho gaya. Neeche download dabaiye.",true)};
 }
 
-/* ---------- 2. UPI QR maker ---------- */
-function loadQR(){return new Promise(function(res,rej){if(window.qrcode)return res(window.qrcode);var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";s.async=true;var to=setTimeout(function(){rej(new Error("timeout"))},12000);s.onload=function(){clearTimeout(to);window.qrcode?res(window.qrcode):rej(new Error("lib"))};s.onerror=function(){clearTimeout(to);rej(new Error("net"))};document.head.appendChild(s)})}
+/* ---------- 2. UPI QR maker (+ dukaan poster) ---------- */
 function toolQR(el){
- var $=function(s){return el.querySelector(s)},link="";
+ var $=function(s){return el.querySelector(s)},link="",cur=null;
  el.innerHTML='<div class="ft-form">'+
  '<label class="ft-l">UPI ID<input class="ft-in" id="q-id" placeholder="jaise dukaan@upi" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
  '<label class="ft-l">Dukaan ka naam<input class="ft-in" id="q-n" maxlength="40" placeholder="jaise Sharma General Store"></label>'+
  '<label class="ft-l">Rakam (optional, Rs)<input class="ft-in" id="q-a" inputmode="decimal" placeholder="khali chhodo to graahak khud daalega"></label>'+
  '<button type="button" class="btn" id="q-go">QR banao</button><p class="ft-msg" id="q-m" role="status"></p>'+
- '<div id="q-o" hidden><canvas id="q-c" class="ft-prev" aria-label="UPI QR code"></canvas><p class="ft-small" id="q-l"></p><div class="ft-act"><button type="button" class="btn" id="q-d">Download PNG</button><button type="button" class="btn ghost" id="q-cp">Link copy karo</button></div></div></div>';
+ '<div id="q-o" hidden><canvas id="q-c" class="ft-prev" aria-label="UPI QR code"></canvas><p class="ft-small" id="q-l"></p>'+
+ '<label class="ft-l">Poster ka rang<select class="ft-in" id="q-t">'+themeOpts()+'</select></label>'+
+ '<div class="ft-act"><button type="button" class="btn" id="q-d">QR download (PNG)</button><button type="button" class="btn" id="q-p">Dukaan poster download</button><button type="button" class="btn ghost" id="q-cp">Link copy karo</button></div>'+
+ '<p class="ft-small">UPI app me scan karne par aapke bank me jo naam registered hai wahi dikhta hai, aapka likha hua dukaan ka naam nahi. Ye normal hai.</p></div></div>';
  $("#q-go").onclick=async function(){
   var m=$("#q-m"),id=$("#q-id").value.trim(),name=$("#q-n").value.trim(),amt=$("#q-a").value.trim().replace(",",".");
   if(!/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z0-9]{2,64}$/.test(id)){say(m,"UPI ID sahi nahi hai. Aisi hoti hai: naam@bank (jaise dukaan@upi).");return}
@@ -1078,45 +1114,57 @@ function toolQR(el){
   if(amt&&(!/^\d{1,7}(\.\d{1,2})?$/.test(amt)||+amt<=0)){say(m,"Rakam sahi daaliye (jaise 250 ya 99.50), ya khali chhodiye.");return}
   link="upi://pay?pa="+encodeURIComponent(id).replace(/%40/g,"@")+"&pn="+encodeURIComponent(name)+"&cu=INR"+(amt?"&am="+encodeURIComponent(amt):"");
   say(m,"QR ban raha hai...",true);
-  try{await loadQR()}catch(e){say(m,"QR library load nahi hui. Internet check karke dobara dabaiye.");return}
-  try{
-   var qr=window.qrcode(0,"M");qr.addData(link);qr.make();
-   var n=qr.getModuleCount(),quiet=4,cell=Math.max(4,Math.floor(560/(n+quiet*2))),S=cell*(n+quiet*2),cap=96,c=$("#q-c");
-   c.width=S;c.height=S+cap;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
-   for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(qr.isDark(r,k))g.fillRect((k+quiet)*cell,(r+quiet)*cell,cell,cell);
-   g.fillStyle="#111";g.textAlign="center";g.font="700 28px sans-serif";g.fillText(name,S/2,S+34,S-20);g.font="500 22px sans-serif";g.fillText(amt?("Rs "+amt):"UPI se bhugtaan karein",S/2,S+70,S-20);
-   $("#q-l").textContent=link;$("#q-o").hidden=false;say(m,"QR taiyaar hai. Kisi UPI app se scan karke ek baar test zaroor kijiye.",true);
-  }catch(e){say(m,"QR nahi ban paaya. UPI ID ya naam chhota karke dobara try kijiye.")}};
- $("#q-d").onclick=function(){$("#q-c").toBlob(function(b){if(!b)return;var u=URL.createObjectURL(b);save(u,"upi-qr.png");setTimeout(function(){URL.revokeObjectURL(u)},4000)},"image/png")};
- $("#q-cp").onclick=function(){if(navigator.clipboard&&link)navigator.clipboard.writeText(link).then(function(){say($("#q-m"),"Link copy ho gaya.",true)},function(){say($("#q-m"),"Copy nahi hua. Link ko dabakar select karke copy kijiye.")})};
+  try{cur=await qrCanvas(link,560)}catch(e){say(m,"QR library load nahi hui. Internet check karke dobara dabaiye.");return}
+  try{var card=qrCard(cur,name,amt?("Rs "+amt):"UPI se bhugtaan karein"),c=$("#q-c");c.width=card.width;c.height=card.height;c.getContext("2d").drawImage(card,0,0);
+   $("#q-l").textContent=link;$("#q-o").hidden=false;say(m,"QR taiyaar hai. Kisi UPI app se scan karke ek baar test zaroor kijiye.",true)}
+  catch(e){say(m,"QR nahi ban paaya. UPI ID ya naam chhota karke dobara try kijiye.")}};
+ $("#q-d").onclick=function(){savePng($("#q-c"),"upi-qr.png")};
+ $("#q-p").onclick=function(){if(!cur)return;var t=THEMES[$("#q-t").value],W=1080,H=1520,c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");bgGrad(g,W,H,t);
+  g.textAlign="center";g.fillStyle="#fff";fitText(g,"Scan & Pay","800",140,60,900,"'Playfair Display',Georgia,serif");g.fillText("Scan & Pay",W/2,200,900);
+  g.fillStyle=t.acc;g.font="600 44px sans-serif";g.fillText("Kisi bhi UPI app se scan karein",W/2,270,960);
+  rr(g,140,330,800,800,44);g.fillStyle="#fff";g.fill();g.drawImage(cur,180,370,720,720);
+  g.fillStyle="#fff";var nm=$("#q-n").value.trim();fitText(g,nm,"800",84,36,960);g.fillText(nm,W/2,1250,960);
+  g.fillStyle=t.acc;g.font="600 40px sans-serif";g.fillText($("#q-id").value.trim(),W/2,1320,960);
+  var a=$("#q-a").value.trim();if(a){g.fillStyle="#fff";g.font="700 56px sans-serif";g.fillText("Rakam: ₹ "+a,W/2,1410,960)}
+  savePng(c,"dukaan-scan-and-pay-poster.png",$("#q-m"))};
+ $("#q-cp").onclick=function(){copyText(link,$("#q-m"))};
 }
 
-/* ---------- 3. Munshi hisaab ---------- */
+/* ---------- 3. Munshi hisaab (+ backup, aadha paisa) ---------- */
 function toolLedger(el){
  var KEY="gt_ft_ledger",$=function(s){return el.querySelector(s)};
  el.innerHTML='<div class="ft-form"><div class="ft-total"><span>Kul baaki udhaar</span><b id="l-t">Rs 0</b></div>'+
  '<label class="ft-l">Naam<input class="ft-in" id="l-n" maxlength="40" placeholder="jaise Ramesh ji"></label>'+
  '<div class="ft-row"><label class="ft-l">Rakam (Rs)<input class="ft-in" id="l-a" inputmode="decimal" placeholder="jaise 500"></label><label class="ft-l">Phone (optional)<input class="ft-in" id="l-p" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label></div>'+
  '<button type="button" class="btn" id="l-add">Udhaar jodo</button><p class="ft-msg" id="l-m" role="status"></p><div class="ft-list" id="l-l"></div>'+
- '<p class="ft-small">Ye hisaab sirf is phone ke browser me save hota hai. Browser ka data saaf karoge to ye bhi mit jayega.</p></div>';
- function wa(x){var d=String(x.phone||"").replace(/\D/g,""),num=d.length===10?"91"+d:(d.length===12&&d.indexOf("91")===0?d:"");
-  var text="नमस्ते "+x.name+" जी, आपका ₹"+x.amt+" उधार बाकी है। कृपया सुविधा अनुसार चुका दीजिए। धन्यवाद।";return "https://wa.me/"+num+"?text="+encodeURIComponent(text)}
+ '<div class="ft-act"><button type="button" class="btn ghost sm" id="l-bk">Backup download</button><label class="btn ghost sm ft-file">Backup wapas lao<input type="file" id="l-rs" accept="application/json,.json" hidden></label></div>'+
+ '<p class="ft-small">Ye hisaab sirf is phone ke browser me save hota hai. Browser ka data saaf karoge to mit jayega, isliye kabhi kabhi Backup download kar lijiye.</p></div>';
+ function wa(x){var num=phone91(x.phone),text="नमस्ते "+x.name+" जी, आपका ₹"+x.amt+" उधार बाकी है। कृपया सुविधा अनुसार चुका दीजिए। धन्यवाद।";return "https://wa.me/"+num+"?text="+encodeURIComponent(text)}
  function render(){var L=ls.get(KEY,[]),due=L.filter(function(x){return !x.paid}).reduce(function(s,x){return s+x.amt},0);
   $("#l-t").textContent="Rs "+due.toLocaleString("en-IN",{maximumFractionDigits:2});
-  $("#l-l").innerHTML=L.length?L.map(function(x){var has=String(x.phone||"").replace(/\D/g,"").length>=10;
-   return '<div class="ft-item'+(x.paid?" paid":"")+'"><div><b>'+h(x.name)+'</b><div class="ft-small">Rs '+h(x.amt)+(x.phone?' - '+h(x.phone):'')+' - '+h(x.date)+(x.paid?' - Chukta ho gaya':'')+'</div></div><div class="ft-act">'+
-   (x.paid?'':'<a class="btn sm" target="_blank" rel="noopener" href="'+h(wa(x))+'">'+(has?'WhatsApp se yaad dilao':'WhatsApp kholo (number nahi diya)')+'</a>')+
-   '<button type="button" class="btn ghost sm" data-a="paid" data-id="'+h(x.id)+'">'+(x.paid?'Wapas baaki karo':'Chukta ho gaya')+'</button><button type="button" class="btn ghost sm" data-a="del" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi udhaar nahi joda. Upar se naam aur rakam daaliye.</p>'}
+  $("#l-l").innerHTML=L.length?L.map(function(x){var has=!!phone91(x.phone),part=x.orig&&x.orig!==x.amt&&!x.paid;
+   return '<div class="ft-item'+(x.paid?" paid":"")+'"><div><b>'+h(x.name)+'</b><div class="ft-small">Rs '+h(x.amt)+(part?' baaki (asli Rs '+h(x.orig)+')':'')+(x.phone?' - '+h(x.phone):'')+' - '+h(x.date)+(x.paid?' - Chukta ho gaya':'')+'</div></div><div class="ft-act">'+
+   (x.paid?'':'<a class="btn sm" target="_blank" rel="noopener" href="'+h(wa(x))+'">'+(has?'WhatsApp se yaad dilao':'WhatsApp kholo (number nahi diya)')+'</a><button type="button" class="btn ghost sm" data-a="part" data-id="'+h(x.id)+'">Kuch paisa mila</button>')+
+   '<button type="button" class="btn ghost sm" data-a="paid" data-id="'+h(x.id)+'">'+(x.paid?'Wapas baaki karo':'Poora chukta')+'</button><button type="button" class="btn ghost sm" data-a="del" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi udhaar nahi joda. Upar se naam aur rakam daaliye.</p>'}
  $("#l-add").onclick=function(){var m=$("#l-m"),name=$("#l-n").value.trim(),amt=parseFloat($("#l-a").value.replace(",",".")),ph=$("#l-p").value.trim(),d=ph.replace(/\D/g,"");
   if(!name){say(m,"Naam daaliye.");return}
   if(!(amt>0)||amt>10000000){say(m,"Rakam sahi daaliye (0 se zyada).");return}
-  if(ph&&!(d.length===10||(d.length===12&&d.indexOf("91")===0))){say(m,"Phone number 10 anko ka hona chahiye, ya khali chhodiye.");return}
-  var L=ls.get(KEY,[]);L.unshift({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,amt:Math.round(amt*100)/100,phone:ph,date:new Date().toLocaleDateString("en-IN"),paid:false});
+  if(ph&&!phone91(ph)){say(m,"Phone number 10 anko ka hona chahiye, ya khali chhodiye.");return}
+  var L=ls.get(KEY,[]),a2=Math.round(amt*100)/100;L.unshift({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,amt:a2,orig:a2,phone:ph,date:new Date().toLocaleDateString("en-IN"),paid:false});
   if(!ls.set(KEY,L)){say(m,"Save nahi ho paaya. Private mode band karke dobara try kijiye.");return}
   $("#l-n").value="";$("#l-a").value="";$("#l-p").value="";say(m,"Jod diya.",true);render()};
- $("#l-l").onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)return;var L=ls.get(KEY,[]),id=b.dataset.id;
+ $("#l-l").onclick=function(e){var b=e.target.closest("button[data-a]");if(!b)return;var L=ls.get(KEY,[]),id=b.dataset.id,it=L.filter(function(x){return x.id===id})[0];if(!it)return;
   if(b.dataset.a==="del"){if(!confirm("Is entry ko hatana hai?"))return;L=L.filter(function(x){return x.id!==id})}
-  else L.forEach(function(x){if(x.id===id)x.paid=!x.paid});ls.set(KEY,L);render()};
+  else if(b.dataset.a==="part"){var v=parseFloat(String(prompt("Kitna paisa mila? (Rs)","")||"").replace(",","."));if(!(v>0)){say($("#l-m"),"Sahi rakam daaliye (0 se zyada).");return}
+   if(v>=it.amt){it.amt=0;it.paid=true}else it.amt=Math.round((it.amt-v)*100)/100}
+  else{it.paid=!it.paid;if(!it.paid&&!(it.amt>0))it.amt=it.orig||0}
+  ls.set(KEY,L);render()};
+ $("#l-bk").onclick=function(){var L=ls.get(KEY,[]);if(!L.length){say($("#l-m"),"Abhi backup ke liye kuch nahi hai.");return}saveBlob(new Blob([JSON.stringify({app:"gt-munshi",v:1,items:L})],{type:"application/json"}),"munshi-backup.json");say($("#l-m"),"Backup download ho gaya. Ise surakshit rakhiye.",true)};
+ $("#l-rs").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var m=$("#l-m");try{var d=JSON.parse(rd.result),items=Array.isArray(d)?d:d.items;
+   if(!Array.isArray(items)||!items.every(function(x){return x&&typeof x.name==="string"&&typeof x.amt==="number"}))throw 0;
+   if(!confirm("Abhi ka hisaab hat kar backup wala hisaab aayega ("+items.length+" entry). Theek hai?"))return;
+   items=items.map(function(x){return {id:String(x.id||Date.now()+Math.random().toString(36).slice(2,6)),name:String(x.name).slice(0,40),amt:x.amt,orig:x.orig||x.amt,phone:String(x.phone||""),date:String(x.date||""),paid:!!x.paid}});
+   ls.set(KEY,items);render();say(m,"Backup wapas aa gaya.",true)}catch(_){say(m,"Ye file sahi backup nahi hai. Munshi hisaab ki hi backup file chuniye.")}};rd.onerror=function(){say($("#l-m"),"File padhi nahi gayi. Dobara try kijiye.")};rd.readAsText(f)};
  render();
 }
 
@@ -1139,8 +1187,7 @@ function toolSTT(el){
   want=true;try{rec.start();say($("#s-m"),"Sun raha hoon... bolna shuru kijiye.",true)}catch(err){want=false;say($("#s-m"),"Shuru nahi ho paaya. Page dobara kholiye.")}ui()}
  $("#s-go").onclick=start;
  $("#s-stop").onclick=function(){want=false;try{rec.stop()}catch(_){}ui();say($("#s-m"),"Ruk gaya.",true)};
- $("#s-cp").onclick=function(){if(!ta.value.trim()){say($("#s-m"),"Copy karne ke liye pehle kuch likha hona chahiye.");return}
-  if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(function(){say($("#s-m"),"Copy ho gaya.",true)},function(){ta.select();say($("#s-m"),"Text select ho gaya, ab copy dabaiye.")})};
+ $("#s-cp").onclick=function(){copyText(ta.value.trim(),$("#s-m"))};
  $("#s-cl").onclick=function(){ta.value="";$("#s-i").textContent=""};
  return {stop:function(){want=false;try{rec&&rec.stop()}catch(_){}}};
 }
@@ -1168,130 +1215,318 @@ function toolTTS(el){
  return {stop:function(){speechSynthesis.cancel()}};
 }
 
-/* ---------- 6. Notes se quiz ---------- */
+/* ---------- 6. Notes se quiz (khali jagah ya 4 vikalp) ---------- */
 function toolQuiz(el){
  var $=function(s){return el.querySelector(s)};
- el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="z-t" placeholder="Apne notes yahan paste kijiye (kam se kam 2 poore vakya)..."></textarea><button type="button" class="btn" id="z-go">Quiz banao</button><p class="ft-msg" id="z-m" role="status"></p><ol class="ft-list ft-q" id="z-l"></ol></div>';
- $("#z-go").onclick=function(){var m=$("#z-m"),S=sents($("#z-t").value).filter(function(s){return s.length>=20&&Array.from(s.matchAll(WORD)).length>=4});
-  if(S.length<2){say(m,"Quiz ke liye kam se kam 2 poore vakya (20+ akshar, 4+ shabd) likhiye.");$("#z-l").innerHTML="";return}
-  var pick=S.length>8?Array.from({length:8},function(_,i){return S[Math.floor(i*S.length/8)]}):S;
-  $("#z-l").innerHTML=pick.map(function(s,i){var best=null;Array.from(s.matchAll(WORD)).forEach(function(w){if(!best||lenG(w[0])>lenG(best[0]))best=w});
-   var q=s.slice(0,best.index)+"_____"+s.slice(best.index+best[0].length);
-   return '<li class="ft-item ft-qi"><div><b>Sawal '+(i+1)+'</b><p>'+h(q)+'</p><p class="ft-ans" hidden>Jawab: <b>'+h(best[0])+'</b></p></div><button type="button" class="btn ghost sm" data-a="ans">Jawab dekhiye</button></li>'}).join("");
-  say(m,pick.length+" sawal ban gaye. Pehle khud sochiye, phir jawab dekhiye.",true)};
- $("#z-l").onclick=function(e){var b=e.target.closest('button[data-a="ans"]');if(!b)return;var a=b.parentNode.querySelector(".ft-ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Jawab dekhiye":"Jawab chhupao"};
+ el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="z-t" placeholder="Apne notes yahan paste kijiye (kam se kam 2 poore vakya)..."></textarea>'+
+ '<div class="ft-row"><label class="ft-l">Kitne sawal<select class="ft-in" id="z-c"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option></select></label><label class="ft-l">Tarika<select class="ft-in" id="z-m2"><option value="blank">Khali jagah bharo</option><option value="mcq">4 vikalp me se chuno</option></select></label></div>'+
+ '<button type="button" class="btn" id="z-go">Quiz banao</button><p class="ft-msg" id="z-m" role="status"></p><p class="ft-big2" id="z-sc" hidden></p><ol class="ft-list ft-q" id="z-l"></ol></div>';
+ var score=0,total=0;
+ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+ $("#z-go").onclick=function(){var m=$("#z-m"),S=sents($("#z-t").value).filter(function(s){return s.length>=20&&Array.from(s.matchAll(WORD)).length>=4}),cnt=+$("#z-c").value,mode=$("#z-m2").value;
+  if(S.length<2){say(m,"Quiz ke liye kam se kam 2 poore vakya (20+ akshar, 4+ shabd) likhiye.");$("#z-l").innerHTML="";$("#z-sc").hidden=true;return}
+  var pick=S.length>cnt?Array.from({length:cnt},function(_,i){return S[Math.floor(i*S.length/cnt)]}):S;
+  var items=pick.map(function(s){var best=null;Array.from(s.matchAll(WORD)).forEach(function(w){if(!best||lenG(w[0])>lenG(best[0]))best=w});return {q:s.slice(0,best.index)+"_____"+s.slice(best.index+best[0].length),a:best[0]}});
+  var pool=Array.from(new Set(items.map(function(x){return x.a}))),note="";
+  if(mode==="mcq"){
+   var extra=Array.from(new Set(S.join(" ").match(WORD)||[])).filter(function(w){return lenG(w)>=4&&pool.indexOf(w)<0});pool=pool.concat(extra);
+   if(pool.length<4){mode="blank";note=" (Vikalp banane ke liye notes me shabd kam the, isliye khali jagah wala quiz bana.)"}}
+  score=0;total=mode==="mcq"?items.length:0;
+  $("#z-l").innerHTML=items.map(function(it,i){
+   if(mode==="mcq"){var others=shuffle(pool.filter(function(w){return w!==it.a})).slice(0,3),opts=shuffle([it.a].concat(others));
+    return '<li class="ft-item ft-qi"><div class="ft-qb"><b>Sawal '+(i+1)+'</b><p>'+h(it.q)+'</p><div class="ft-opts" data-a="'+h(it.a)+'">'+opts.map(function(o){return '<button type="button" class="btn ghost sm ft-opt" data-o="'+h(o)+'">'+h(o)+'</button>'}).join("")+'</div></div></li>'}
+   return '<li class="ft-item ft-qi"><div><b>Sawal '+(i+1)+'</b><p>'+h(it.q)+'</p><p class="ft-ans" hidden>Jawab: <b>'+h(it.a)+'</b></p></div><button type="button" class="btn ghost sm" data-a="ans">Jawab dekhiye</button></li>'}).join("");
+  var sc=$("#z-sc");sc.hidden=mode!=="mcq";sc.textContent="Score: 0 / "+total;
+  say(m,items.length+" sawal ban gaye."+(mode==="mcq"?" Sahi vikalp dabaiye.":" Pehle khud sochiye, phir jawab dekhiye.")+note,true)};
+ $("#z-l").onclick=function(e){var o=e.target.closest(".ft-opt");
+  if(o){var box=o.parentNode;if(box.dataset.done)return;box.dataset.done="1";var right=box.dataset.a,good=o.dataset.o===right;
+   box.querySelectorAll(".ft-opt").forEach(function(b){b.disabled=true;if(b.dataset.o===right)b.classList.add("ok");else if(b===o)b.classList.add("no")});
+   if(good)score++;$("#z-sc").textContent="Score: "+score+" / "+total;return}
+  var b=e.target.closest('button[data-a="ans"]');if(!b)return;var a=b.parentNode.querySelector(".ft-ans");a.hidden=!a.hidden;b.textContent=a.hidden?"Jawab dekhiye":"Jawab chhupao"};
 }
 
 /* ---------- 7. Chhota saar (extractive summary) ---------- */
 function toolSummary(el){
  var $=function(s){return el.querySelector(s)};
- el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="m-t" placeholder="Lamba text yahan paste kijiye (Hindi ya English)..."></textarea><label class="ft-l">Kitne vakya ka saar chahiye<select class="ft-in" id="m-n"><option value="3">3 vakya</option><option value="5" selected>5 vakya</option><option value="7">7 vakya</option></select></label><button type="button" class="btn" id="m-go">Saar banao</button><p class="ft-msg" id="m-m" role="status"></p><div id="m-o" hidden><p class="ft-sum" id="m-s"></p><button type="button" class="btn ghost" id="m-cp">Copy karo</button></div><p class="ft-small">Ye tool sabse zaroori shabdon ke hisaab se asli vakya chunta hai. Ye naye vakya nahi likhta.</p></div>';
+ el.innerHTML='<div class="ft-form"><textarea class="ft-in" id="m-t" placeholder="Lamba text yahan paste kijiye (Hindi ya English)..."></textarea><label class="ft-l">Kitne vakya ka saar chahiye<select class="ft-in" id="m-n"><option value="3">3 vakya</option><option value="5" selected>5 vakya</option><option value="7">7 vakya</option></select></label><button type="button" class="btn" id="m-go">Saar banao</button><p class="ft-msg" id="m-m" role="status"></p><div id="m-o" hidden><p class="ft-sum" id="m-s"></p><div class="ft-act"><button type="button" class="btn ghost" id="m-cp">Copy karo</button><a class="btn ghost" id="m-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a></div></div><p class="ft-small">Ye tool sabse zaroori shabdon ke hisaab se asli vakya chunta hai. Ye naye vakya nahi likhta.</p></div>';
  $("#m-go").onclick=function(){var m=$("#m-m"),S=sents($("#m-t").value),n=+$("#m-n").value;
   if(S.length<2){say(m,"Saar ke liye kam se kam 2 vakya paste kijiye.");$("#m-o").hidden=true;return}
   var freq={};S.forEach(function(s){words(s).forEach(function(w){if(!STOP.has(w)&&lenG(w)>1)freq[w]=(freq[w]||0)+1})});
   var sc=S.map(function(s,i){var ws=words(s).filter(function(w){return !STOP.has(w)&&lenG(w)>1}),t=ws.reduce(function(a,w){return a+(freq[w]||0)},0);return {i:i,s:s,v:ws.length?t/Math.sqrt(ws.length):0}});
-  var top=sc.slice().sort(function(a,b){return b.v-a.v||a.i-b.i}).slice(0,Math.min(n,S.length)).sort(function(a,b){return a.i-b.i});
-  $("#m-s").textContent=top.map(function(x){return x.s}).join(" ");$("#m-o").hidden=false;
+  var top=sc.slice().sort(function(a,b){return b.v-a.v||a.i-b.i}).slice(0,Math.min(n,S.length)).sort(function(a,b){return a.i-b.i}),txt=top.map(function(x){return x.s}).join(" ");
+  $("#m-s").textContent=txt;$("#m-wa").href="https://wa.me/?text="+encodeURIComponent(txt);$("#m-o").hidden=false;
   say(m,"Asli "+S.length+" vakya me se "+top.length+" vakya ka saar.",true)};
- $("#m-cp").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("#m-s").textContent).then(function(){say($("#m-m"),"Copy ho gaya.",true)},function(){say($("#m-m"),"Copy nahi hua. Text ko dabakar select karke copy kijiye.")})};
+ $("#m-cp").onclick=function(){copyText($("#m-s").textContent,$("#m-m"))};
 }
 
-/* ---------- 8. Last date yaad dilao ---------- */
+/* ---------- 8. Last date yaad dilao (calendar + repeat) ---------- */
 function toolDeadline(el){
  var KEY="gt_ft_deadlines",$=function(s){return el.querySelector(s)},timer=null,canN="Notification" in window;
  el.innerHTML='<div class="ft-form"><label class="ft-l">Kis cheez ki last date?<input class="ft-in" id="d-n" maxlength="60" placeholder="jaise Form bharne ki last date"></label><label class="ft-l">Date aur samay<input class="ft-in" id="d-d" type="datetime-local"></label>'+
+ '<label class="ft-l">Dohrao<select class="ft-in" id="d-r"><option value="">Dobara nahi</option><option value="monthly">Har mahine (fees, kiraya, EMI)</option><option value="yearly">Har saal</option></select></label>'+
  '<button type="button" class="btn" id="d-add">Jodo</button><p class="ft-msg" id="d-m" role="status"></p><div class="ft-act" id="d-nb"></div><div class="ft-list" id="d-l"></div>'+
- '<p class="ft-small">Reminder tabhi aayega jab ye page browser me khula ho. Page band hone par notification nahi aayega.</p></div>';
+ '<p class="ft-small">Page ke andar ka reminder tabhi aata hai jab ye page browser me khula ho. Pakka reminder chahiye to "Calendar me jodo" dabaiye, phir aapke phone ka calendar yaad dilayega.</p></div>';
+ function addM(ts,k){var d=new Date(ts),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+k);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.getTime()}
  function left(ts){var d=ts-Date.now();if(d<=0)return "Nikal gaya";var days=Math.floor(d/864e5),hr=Math.floor(d%864e5/36e5),mn=Math.floor(d%36e5/6e4);return days+" din "+hr+" ghante "+mn+" min baaki"}
- function render(){var L=ls.get(KEY,[]).sort(function(a,b){return a.ts-b.ts});
-  $("#d-l").innerHTML=L.length?L.map(function(x){var gone=x.ts<=Date.now(),soon=!gone&&x.ts-Date.now()<864e5;return '<div class="ft-item'+(gone?" paid":"")+(soon?" soon":"")+'"><div><b>'+h(x.name)+'</b><div class="ft-small">'+h(new Date(x.ts).toLocaleString("en-IN"))+'</div></div><div class="ft-act"><span class="ft-cd">'+h(left(x.ts))+'</span><button type="button" class="btn ghost sm" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi last date nahi jodi.</p>'}
- function nb(){var b=$("#d-nb");if(!canN){b.innerHTML='<p class="ft-small">Ye browser notification support nahi karta. Countdown phir bhi chalega.</p>';return}
-  var p=Notification.permission;b.innerHTML=p==="granted"?'<p class="ft-small">Notification chalu hai. 24 ghante se kam bachne par yaad dilayenge.</p>':p==="denied"?'<p class="ft-small">Notification band hai. Browser settings me Site settings, Notifications me Allow kijiye.</p>':'<button type="button" class="btn ghost" id="d-pm">Reminder notification allow karo</button>';
+ var u=function(t){return new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};
+ function gcal(x){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.name)+"&dates="+u(x.ts)+"/"+u(x.ts+36e5)+"&details="+encodeURIComponent("GrativeTools Last date yaad dilao")+(x.rep==="monthly"?"&recur="+encodeURIComponent("RRULE:FREQ=MONTHLY"):x.rep==="yearly"?"&recur="+encodeURIComponent("RRULE:FREQ=YEARLY"):"")}
+ function ics(x){var e=function(t){return String(t).replace(/[\\;,]/g,"\\$&").replace(/\n/g," ")};
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GrativeTools//Last date//HI","BEGIN:VEVENT","UID:"+x.id+"@grativetools","DTSTAMP:"+u(Date.now()),"DTSTART:"+u(x.ts),"DTEND:"+u(x.ts+36e5),"SUMMARY:"+e(x.name)].concat(x.rep==="monthly"?["RRULE:FREQ=MONTHLY"]:x.rep==="yearly"?["RRULE:FREQ=YEARLY"]:[],["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e(x.name),"TRIGGER:-P1D","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e(x.name),"TRIGGER:-PT1H","END:VALARM","END:VEVENT","END:VCALENDAR"]).join("\r\n")}
+ function render(){var L=ls.get(KEY,[]).sort(function(a,b){var ga=a.ts<=Date.now(),gb=b.ts<=Date.now();return ga===gb?(ga?b.ts-a.ts:a.ts-b.ts):(ga?1:-1)});
+  $("#d-l").innerHTML=L.length?L.map(function(x){var gone=x.ts<=Date.now(),soon=!gone&&x.ts-Date.now()<864e5;return '<div class="ft-item'+(gone?" paid":"")+(soon?" soon":"")+'"><div><b>'+h(x.name)+(x.rep?' <span class="ft-tag">'+(x.rep==="monthly"?"har mahine":"har saal")+'</span>':'')+'</b><div class="ft-small">'+h(new Date(x.ts).toLocaleString("en-IN"))+'</div></div><div class="ft-act"><span class="ft-cd">'+h(left(x.ts))+'</span>'+(gone&&!x.rep?'':'<a class="btn ghost sm" target="_blank" rel="noopener" href="'+h(gcal(x))+'">Calendar me jodo</a><button type="button" class="btn ghost sm" data-a="ics" data-id="'+h(x.id)+'">.ics file</button>')+'<button type="button" class="btn ghost sm" data-a="del" data-id="'+h(x.id)+'">Hatao</button></div></div>'}).join(""):'<p class="ft-small">Abhi koi last date nahi jodi.</p>'}
+ function nb(){var b=$("#d-nb");if(!canN){b.innerHTML='<p class="ft-small">Ye browser notification support nahi karta. Countdown aur Calendar button phir bhi chalenge.</p>';return}
+  var p=Notification.permission;b.innerHTML=p==="granted"?'<p class="ft-small">Notification chalu hai. 24 ghante se kam bachne par yaad dilayenge.</p>':p==="denied"?'<p class="ft-small">Notification band hai. Browser ke Site settings me Notifications ko Allow kijiye, ya Calendar button use kijiye.</p>':'<button type="button" class="btn ghost" id="d-pm">Reminder notification allow karo</button>';
   var pm=$("#d-pm");if(pm)pm.onclick=function(){Promise.resolve(Notification.requestPermission()).then(nb)}}
- function tick(){var L=ls.get(KEY,[]),ch=false;L.forEach(function(x){var d=x.ts-Date.now();if(d>0&&d<864e5&&!x.notified&&canN&&Notification.permission==="granted"){try{new Notification("Last date paas hai",{body:x.name+": "+left(x.ts)});x.notified=true;ch=true}catch(_){x.notified=true;ch=true;say($("#d-m"),"Yaad rakhiye: "+x.name+" me 24 ghante se kam bache hain. (Is browser me pop-up notification nahi chalta.)")}}});if(ch)ls.set(KEY,L);render()}
+ function tick(){var L=ls.get(KEY,[]),ch=false;L.forEach(function(x){
+   if(x.rep&&x.ts<=Date.now()){var k=0;while(x.ts<=Date.now()&&k<600){x.ts=addM(x.ts,x.rep==="yearly"?12:1);k++}x.notified=false;ch=true}
+   var d=x.ts-Date.now();if(d>0&&d<864e5&&!x.notified&&canN&&Notification.permission==="granted"){try{new Notification("Last date paas hai",{body:x.name+": "+left(x.ts)});x.notified=true;ch=true}catch(_){x.notified=true;ch=true;say($("#d-m"),"Yaad rakhiye: "+x.name+" me 24 ghante se kam bache hain. (Is browser me pop-up notification nahi chalta, Calendar button use kijiye.)")}}});
+  if(ch)ls.set(KEY,L);render()}
  $("#d-add").onclick=function(){var m=$("#d-m"),name=$("#d-n").value.trim(),ts=new Date($("#d-d").value).getTime();
   if(!name){say(m,"Naam likhiye.");return}if(!$("#d-d").value||isNaN(ts)){say(m,"Date aur samay chuniye.");return}if(ts<=Date.now()){say(m,"Ye samay nikal chuka hai. Aage ki date chuniye.");return}
-  var L=ls.get(KEY,[]);L.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,ts:ts,notified:false});if(!ls.set(KEY,L)){say(m,"Save nahi ho paaya. Private mode band karke try kijiye.");return}
-  $("#d-n").value="";say(m,"Jod diya.",true);tick()};
- $("#d-l").onclick=function(e){var b=e.target.closest("button[data-id]");if(!b)return;ls.set(KEY,ls.get(KEY,[]).filter(function(x){return x.id!==b.dataset.id}));render()};
+  var L=ls.get(KEY,[]);L.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),name:name,ts:ts,rep:$("#d-r").value,notified:false});if(!ls.set(KEY,L)){say(m,"Save nahi ho paaya. Private mode band karke try kijiye.");return}
+  $("#d-n").value="";say(m,"Jod diya. Pakka reminder ke liye Calendar me jodo dabaiye.",true);tick()};
+ $("#d-l").onclick=function(e){var b=e.target.closest("button[data-id]");if(!b)return;var L=ls.get(KEY,[]),x=L.filter(function(i){return i.id===b.dataset.id})[0];if(!x)return;
+  if(b.dataset.a==="ics")saveBlob(new Blob([ics(x)],{type:"text/calendar"}),"last-date.ics");else{ls.set(KEY,L.filter(function(i){return i.id!==x.id}));render()}};
  nb();tick();timer=setInterval(tick,30000);
  return {stop:function(){clearInterval(timer)},resume:function(){clearInterval(timer);timer=setInterval(tick,30000);tick()}};
 }
 
-/* ---------- 9. FAQ bot builder ---------- */
+/* ---------- 9. FAQ bot builder (shabd + galat spelling samajhta hai) ---------- */
 function faqMatch(faqs,query){
- var stop="है हैं का की के में से को और पर यह वह था थी थे एक भी कि तो ही नहीं या जो इस उस कर the is are was a an of to in and for on with as by at it this that be or from kya kaise kab kahan kitna hai ka ki ke".split(" ");
+ var stop="है हैं का की के में से को और पर यह वह था थी थे एक भी कि तो ही नहीं या जो इस उस कर the is are was a an of to in and for on with as by at it this that be or from kya kaise kab kahan kitna kitne kaun hai ka ki ke".split(" ");
  var W=/[\p{L}\p{M}\p{N}]+/gu;
- function tok(t){return (String(t).toLowerCase().match(W)||[]).filter(function(w){return stop.indexOf(w)<0&&w.length>1})}
- var qt=tok(query);if(!qt.length)return null;
- var best=null,bs=0;
- for(var i=0;i<faqs.length;i++){var ft=tok(faqs[i].q),at=tok(faqs[i].a),hit=0,ah=0;
-  qt.forEach(function(w){if(ft.indexOf(w)>=0)hit++;else if(at.indexOf(w)>=0)ah++});
-  var score=(hit+ah*0.4)/Math.sqrt(qt.length*Math.max(ft.length,1));
-  if(hit>0&&score>bs){bs=score;best=faqs[i]}}
- return bs>=0.3?best:null;
+ function norm(w){return w.replace(/aa/g,"a").replace(/ee/g,"i").replace(/ii/g,"i").replace(/oo/g,"u").replace(/uu/g,"u").replace(/ph/g,"f")}
+ function tok(t){return (String(t).toLowerCase().match(W)||[]).filter(function(w){return stop.indexOf(w)<0&&w.length>1}).map(norm)}
+ function near(a,b){if(a===b)return true;if(Math.abs(a.length-b.length)>1||Math.min(a.length,b.length)<5)return false;var i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1}
+ function has(list,w){for(var i=0;i<list.length;i++)if(near(list[i],w))return true;return false}
+ var qt=tok(query);if(!qt.length)return {hit:null,sugg:[]};
+ var sc=faqs.map(function(f){var ft=tok(f.q),kt=tok(f.k||""),at=tok(f.a),hit=0,ah=0;
+  qt.forEach(function(w){if(has(ft,w)||has(kt,w))hit++;else if(has(at,w))ah++});
+  return {f:f,hit:hit,s:(hit+ah*0.4)/qt.length+0.01*hit/(ft.length+1)}});
+ sc.sort(function(a,b){return b.s-a.s});
+ var best=sc[0],ok=best&&best.hit>0&&best.s>=0.5;
+ return {hit:ok?best.f:null,sugg:ok?[]:sc.filter(function(x){return x.s>0}).slice(0,3).map(function(x){return x.f})};
 }
 function toolFaq(el){
  var $=function(s){return el.querySelector(s)},faqs=[],KEY="gt_ft_faq";
- var sample="Dukaan kab khulti hai? | Hum subah 9 baje se raat 9 baje tak khule rehte hain.\nHome delivery milti hai? | Haan, 3 km ke andar muft home delivery milti hai.\nPayment kaise karein? | Aap UPI, cash ya card se payment kar sakte hain.";
+ var sample="Dukaan kab khulti hai? | Hum subah 9 baje se raat 9 baje tak khule rehte hain. | timing, time, khulna\nHome delivery milti hai? | Haan, 3 km ke andar muft home delivery milti hai. | delivery, ghar, pahunchana\nPayment kaise karein? | Aap UPI, cash ya card se payment kar sakte hain. | paisa, bhugtaan, gpay, phonepe";
  el.innerHTML='<div class="ft-form"><label class="ft-l">Dukaan ka naam<input class="ft-in" id="f-s" maxlength="40" placeholder="jaise Sharma General Store"></label>'+
- '<label class="ft-l">Sawal | Jawab (har line me ek jodi)<textarea class="ft-in" id="f-t" placeholder="Sawal | Jawab"></textarea></label>'+
+ '<label class="ft-l">WhatsApp number (optional)<input class="ft-in" id="f-w" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label>'+
+ '<label class="ft-l">Sawal | Jawab | shabd (har line me ek jodi)<textarea class="ft-in" id="f-t" placeholder="Sawal | Jawab | milte-julte shabd (optional)"></textarea></label>'+
+ '<p class="ft-small">Teesra hissa optional hai. Usme wo shabd likhiye jo graahak aksar likhte hain, jaise: dam, daam, price, rate. Bot thodi galat spelling bhi samajh leta hai.</p>'+
  '<label class="ft-l">Jab jawab na mile to kya bole<input class="ft-in" id="f-f" maxlength="120" value="Maaf kijiye, iska jawab mere paas nahi hai. Kripya seedha dukaan se sampark kijiye."></label>'+
  '<div class="ft-act"><button type="button" class="btn" id="f-go">Bot taiyaar karo</button><button type="button" class="btn ghost" id="f-ex">Namoona bharo</button></div><p class="ft-msg" id="f-m" role="status"></p>'+
  '<div id="f-o" hidden><div class="ft-chat" id="f-c" aria-live="polite"></div><div class="ft-row ft-send"><input class="ft-in" id="f-q" placeholder="Bot se kuch poochiye..."><button type="button" class="btn" id="f-sd">Bhejo</button></div><button type="button" class="btn ghost" id="f-dl">faq-bot.html download karo</button><p class="ft-small">Download ki hui file bina internet ke chalti hai. Use WhatsApp se bhej sakte ho ya phone me khol sakte ho.</p></div></div>';
- var saved=ls.get(KEY,null);if(saved){$("#f-t").value=saved.t||"";$("#f-s").value=saved.s||""}
- function parse(){var out=[],bad=[];$("#f-t").value.split("\n").forEach(function(l,i){if(!l.trim())return;var p=l.indexOf("|");if(p<1){bad.push(i+1);return}var q=l.slice(0,p).trim(),a=l.slice(p+1).trim();if(!q||!a){bad.push(i+1);return}out.push({q:q,a:a})});return {out:out,bad:bad}}
+ var saved=ls.get(KEY,null);if(saved){$("#f-t").value=saved.t||"";$("#f-s").value=saved.s||"";$("#f-w").value=saved.w||""}
+ function parse(){var out=[],bad=[];$("#f-t").value.split("\n").forEach(function(l,i){if(!l.trim())return;var p=l.split("|"),q=(p[0]||"").trim(),a=(p[1]||"").trim(),k=p.slice(2).join(" ").trim();if(p.length<2||!q||!a){bad.push(i+1);return}out.push({q:q,a:a,k:k})});return {out:out,bad:bad}}
  function bub(t,me){var d=document.createElement("div");d.className="ft-bub"+(me?" me":"");d.textContent=t;$("#f-c").appendChild(d);$("#f-c").scrollTop=1e6}
+ function chips(list){var d=document.createElement("div");d.className="ft-chips";list.forEach(function(f){var x=document.createElement("button");x.type="button";x.className="btn ghost sm";x.textContent=f.q;x.onclick=function(){bub(f.q,true);bub(f.a)};d.appendChild(x)});$("#f-c").appendChild(d);$("#f-c").scrollTop=1e6}
  $("#f-ex").onclick=function(){$("#f-t").value=sample;$("#f-s").value=$("#f-s").value||"Sharma General Store"};
  $("#f-go").onclick=function(){var m=$("#f-m"),r=parse();
   if(r.bad.length){say(m,"Line "+r.bad.join(", ")+" me '|' nahi mila ya sawal/jawab khali hai. Aise likhiye: Sawal | Jawab");$("#f-o").hidden=true;return}
   if(!r.out.length){say(m,"Kam se kam ek line likhiye: Sawal | Jawab");$("#f-o").hidden=true;return}
-  faqs=r.out;ls.set(KEY,{t:$("#f-t").value,s:$("#f-s").value});$("#f-c").innerHTML="";bub("Namaste! "+($("#f-s").value.trim()||"Dukaan")+" me aapka swagat hai. Poochiye, main madad karta hoon.");$("#f-o").hidden=false;say(m,faqs.length+" sawal-jawab ka bot taiyaar hai. Neeche test kijiye.",true)};
- function ask(){var q=$("#f-q").value.trim();if(!q)return;bub(q,true);$("#f-q").value="";var r=faqMatch(faqs,q);bub(r?r.a:($("#f-f").value.trim()||"Maaf kijiye, iska jawab nahi hai."))}
+  var wv=$("#f-w").value.trim();if(wv&&!phone91(wv)){say(m,"WhatsApp number 10 anko ka hona chahiye, ya khali chhodiye.");return}
+  faqs=r.out;ls.set(KEY,{t:$("#f-t").value,s:$("#f-s").value,w:wv});$("#f-c").innerHTML="";bub("Namaste! "+($("#f-s").value.trim()||"Dukaan")+" me aapka swagat hai. Poochiye, main madad karta hoon.");$("#f-o").hidden=false;say(m,faqs.length+" sawal-jawab ka bot taiyaar hai. Neeche test kijiye.",true)};
+ function ask(){var q=$("#f-q").value.trim();if(!q)return;bub(q,true);$("#f-q").value="";var r=faqMatch(faqs,q);
+  if(r.hit)bub(r.hit.a);else{bub($("#f-f").value.trim()||"Maaf kijiye, iska jawab nahi hai.");if(r.sugg.length){bub("Kya aap ye poochh rahe the?");chips(r.sugg)}}}
  $("#f-sd").onclick=ask;$("#f-q").onkeydown=function(e){if(e.key==="Enter")ask()};
  $("#f-dl").onclick=function(){var shop=$("#f-s").value.trim()||"Dukaan",fb=$("#f-f").value.trim()||"Maaf kijiye, iska jawab nahi hai.";
-  var data=JSON.stringify({faqs:faqs,shop:shop,fb:fb}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
-  var html='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(shop)+' - FAQ Bot</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f2f8ee;color:#12210f}main{max-width:560px;margin:auto;padding:14px}h1{font-size:20px}#c{display:grid;gap:8px;align-content:start;min-height:50vh;max-height:60vh;overflow:auto;padding:10px;background:#fff;border-radius:16px;border:1px solid #d9e8cc}.b{padding:10px 12px;border-radius:14px;background:#eef6e6;max-width:86%}.m{justify-self:end;background:#b8f060}form{display:flex;gap:8px;margin-top:10px}input{flex:1;min-height:46px;padding:0 12px;border-radius:14px;border:1px solid #cfe0c0;font:inherit}button{min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#7ed321;font:inherit;font-weight:700}</style></head><body><main><h1 id="t"></h1><div id="c"></div><form id="f"><input id="q" placeholder="Apna sawal likhiye..." autocomplete="off"><button>Bhejo</button></form></main><script>var D='+data+';'+faqMatch.toString()+';var c=document.getElementById("c");document.getElementById("t").textContent=D.shop;function b(t,m){var d=document.createElement("div");d.className="b"+(m?" m":"");d.textContent=t;c.appendChild(d);c.scrollTop=1e6}b("Namaste! "+D.shop+" me aapka swagat hai. Poochiye, main madad karta hoon.");document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("q"),q=i.value.trim();if(!q)return;b(q,1);i.value="";var r=faqMatch(D.faqs,q);b(r?r.a:D.fb)};<\/script></body></html>';
-  var u=URL.createObjectURL(new Blob([html],{type:"text/html"}));save(u,"faq-bot.html");setTimeout(function(){URL.revokeObjectURL(u)},4000)};
+  var data=JSON.stringify({faqs:faqs,shop:shop,fb:fb,wa:phone91($("#f-w").value)}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  var html='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(shop)+' - FAQ Bot</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f2f8ee;color:#12210f}main{max-width:560px;margin:auto;padding:14px}h1{font-size:20px}#c{display:grid;gap:8px;align-content:start;min-height:50vh;max-height:60vh;overflow:auto;padding:10px;background:#fff;border-radius:16px;border:1px solid #d9e8cc}.b{padding:10px 12px;border-radius:14px;background:#eef6e6;max-width:86%}.m{justify-self:end;background:#b8f060}.ch{display:flex;flex-wrap:wrap;gap:6px}.ch button{background:#fff;border:1px solid #9bc66a;font-weight:600}form{display:flex;gap:8px;margin-top:10px}input{flex:1;min-height:46px;padding:0 12px;border-radius:14px;border:1px solid #cfe0c0;font:inherit}button{min-height:44px;padding:0 16px;border:0;border-radius:14px;background:#7ed321;font:inherit;font-weight:700}#wa{display:block;margin-top:10px;text-align:center;padding:12px;border-radius:14px;background:#12210f;color:#fff;text-decoration:none;font-weight:700}</style></head><body><main><h1 id="t"></h1><div id="c"></div><form id="f"><input id="q" placeholder="Apna sawal likhiye..." autocomplete="off"><button>Bhejo</button></form><a id="wa" hidden target="_blank" rel="noopener">WhatsApp par seedha poochhiye</a></main><script>var D='+data+';'+faqMatch.toString()+';var c=document.getElementById("c");document.getElementById("t").textContent=D.shop;function b(t,m){var d=document.createElement("div");d.className="b"+(m?" m":"");d.textContent=t;c.appendChild(d);c.scrollTop=1e6}function chips(l){var d=document.createElement("div");d.className="ch";l.forEach(function(f){var x=document.createElement("button");x.type="button";x.textContent=f.q;x.onclick=function(){b(f.q,1);b(f.a)};d.appendChild(x)});c.appendChild(d);c.scrollTop=1e6}if(D.wa){var w=document.getElementById("wa");w.href="https://wa.me/"+D.wa;w.hidden=false}b("Namaste! "+D.shop+" me aapka swagat hai. Poochiye, main madad karta hoon.");document.getElementById("f").onsubmit=function(e){e.preventDefault();var i=document.getElementById("q"),q=i.value.trim();if(!q)return;b(q,1);i.value="";var r=faqMatch(D.faqs,q);if(r.hit)b(r.hit.a);else{b(D.fb);if(r.sugg.length){b("Kya aap ye poochh rahe the?");chips(r.sugg)}}};<\/script></body></html>';
+  saveBlob(new Blob([html],{type:"text/html"}),"faq-bot.html")};
 }
 
-/* ---------- 10. Product poster maker ---------- */
+/* ---------- 10. Product poster maker (theme, MRP, story size) ---------- */
 function toolPoster(el){
  var $=function(s){return el.querySelector(s)},img=null;
  el.innerHTML='<div class="ft-form"><label class="ft-l">Product ki photo<input class="ft-in" type="file" id="p-f" accept="image/*"></label><label class="ft-l">Product ka naam<input class="ft-in" id="p-n" maxlength="40" placeholder="jaise Desi Ghee 1 kg"></label>'+
- '<div class="ft-row"><label class="ft-l">Keemat (Rs)<input class="ft-in" id="p-p" inputmode="decimal" maxlength="9" placeholder="jaise 499"></label><label class="ft-l">WhatsApp number<input class="ft-in" id="p-w" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label></div>'+
- '<canvas id="p-c" class="ft-prev" width="1080" height="1080" aria-label="Poster preview"></canvas><button type="button" class="btn" id="p-d">Poster download karo (PNG)</button><p class="ft-msg" id="p-m" role="status"></p></div>';
- function rr(g,x,y,w,h2,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h2,r);g.arcTo(x+w,y+h2,x,y+h2,r);g.arcTo(x,y+h2,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
- function draw(){var c=$("#p-c"),g=c.getContext("2d");c.width=1080;c.height=1080;var gr=g.createLinearGradient(0,0,1080,1080);gr.addColorStop(0,"#0f3d2e");gr.addColorStop(1,"#1d7a4a");g.fillStyle=gr;g.fillRect(0,0,1080,1080);
-  g.save();rr(g,60,60,960,620,36);g.clip();g.fillStyle="#e9f5df";g.fillRect(60,60,960,620);
-  if(img){var s=Math.max(960/img.naturalWidth,620/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;g.drawImage(img,60+(960-dw)/2,60+(620-dh)/2,dw,dh)}
-  else{g.fillStyle="#3b6b4a";g.font="600 40px sans-serif";g.textAlign="center";g.fillText("Photo yahan aayegi",540,380)}g.restore();
-  var name=$("#p-n").value.trim()||"Product ka naam",size=88;g.textAlign="center";g.fillStyle="#fff";
-  do{g.font="800 "+size+"px 'Playfair Display',Georgia,serif";size-=4}while(g.measureText(name).width>940&&size>28);g.fillText(name,540,790,940);
-  var pr=$("#p-p").value.trim();if(pr){var txt="Rs "+pr;g.font="800 72px sans-serif";var tw=g.measureText(txt).width+80;rr(g,540-tw/2,830,tw,104,52);g.fillStyle="#c8ff3d";g.fill();g.fillStyle="#0d2a1c";g.fillText(txt,540,906)}
-  var wa=$("#p-w").value.trim();if(wa){g.fillStyle="#fff";g.font="600 44px sans-serif";g.fillText("WhatsApp par order karein: "+wa,540,1012,980)}}
- el.addEventListener("input",draw);
+ '<div class="ft-row"><label class="ft-l">Keemat (Rs)<input class="ft-in" id="p-p" inputmode="decimal" maxlength="9" placeholder="jaise 499"></label><label class="ft-l">Purani keemat MRP (optional)<input class="ft-in" id="p-m2" inputmode="decimal" maxlength="9" placeholder="jaise 650"></label></div>'+
+ '<label class="ft-l">Dukaan ka naam (optional)<input class="ft-in" id="p-s" maxlength="40" placeholder="jaise Sharma General Store"></label>'+
+ '<label class="ft-l">WhatsApp number<input class="ft-in" id="p-w" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label>'+
+ '<div class="ft-row"><label class="ft-l">Rang<select class="ft-in" id="p-t">'+themeOpts()+'</select></label><label class="ft-l">Size<select class="ft-in" id="p-z"><option value="1080">Square 1080 x 1080</option><option value="1920">Story 1080 x 1920</option></select></label></div>'+
+ '<label class="ft-l">Photo kaise lage<select class="ft-in" id="p-c"><option value="cover">Photo bhar do (kinare kat sakte hain)</option><option value="contain">Poori photo dikhao</option></select></label>'+
+ '<canvas id="p-cv" class="ft-prev" width="1080" height="1080" aria-label="Poster preview"></canvas><button type="button" class="btn" id="p-d">Poster download karo (PNG)</button><p class="ft-msg" id="p-m" role="status"></p></div>';
+ function draw(){var c=$("#p-cv"),g=c.getContext("2d"),H=+$("#p-z").value,W=1080,t=THEMES[$("#p-t").value],story=H>1080;c.width=W;c.height=H;bgGrad(g,W,H,t);
+  var py=story?90:60,ph=story?1240:620,px=60,pw=960;
+  g.save();rr(g,px,py,pw,ph,36);g.clip();g.fillStyle="#f3f6ef";g.fillRect(px,py,pw,ph);
+  if(img){var cov=$("#p-c").value==="cover",s=cov?Math.max(pw/img.naturalWidth,ph/img.naturalHeight):Math.min(pw/img.naturalWidth,ph/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;g.drawImage(img,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh)}
+  else{g.fillStyle="#6b7f68";g.font="600 40px sans-serif";g.textAlign="center";g.fillText("Photo yahan aayegi",W/2,py+ph/2)}g.restore();
+  var price=parseFloat($("#p-p").value.replace(",",".")),mrp=parseFloat($("#p-m2").value.replace(",","."));
+  if(price>0&&mrp>price){var off=Math.round((mrp-price)*100/mrp);g.fillStyle="#e5303a";g.beginPath();g.arc(px+pw-110,py+110,86,0,Math.PI*2);g.fill();g.fillStyle="#fff";g.textAlign="center";g.font="800 52px sans-serif";g.fillText(off+"%",px+pw-110,py+112);g.font="800 34px sans-serif";g.fillText("OFF",px+pw-110,py+150)}
+  var y=py+ph+(story?110:110),name=$("#p-n").value.trim()||"Product ka naam";g.textAlign="center";g.fillStyle="#fff";var sz=fitText(g,name,"800",88,28,940,"'Playfair Display',Georgia,serif");g.fillText(name,W/2,y,940);
+  y+=story?40:30;var pr=$("#p-p").value.trim();
+  if(pr){var txt="₹ "+pr,pill=!(mrp>price);g.font="800 76px sans-serif";var tw=g.measureText(txt).width+90,mt=mrp>price?"₹ "+$("#p-m2").value.trim():"",mw=0;if(mt){g.font="600 46px sans-serif";mw=g.measureText(mt).width+30}
+   var total=tw+mw,x0=W/2-total/2;rr(g,x0,y,tw,108,54);g.fillStyle=t.acc;g.fill();g.fillStyle=t.pill;g.font="800 76px sans-serif";g.textAlign="center";g.fillText(txt,x0+tw/2,y+78);
+   if(mt){g.fillStyle="rgba(255,255,255,.8)";g.font="600 46px sans-serif";g.textAlign="left";var mx=x0+tw+30;g.fillText(mt,mx,y+72);g.fillRect(mx-4,y+58,g.measureText(mt).width+8,4)}y+=108}
+  g.textAlign="center";var shop=$("#p-s").value.trim(),wa=$("#p-w").value.trim(),by=H-(wa?120:60);
+  if(shop){g.fillStyle=t.acc;g.font="700 44px sans-serif";g.fillText(shop,W/2,by,960)}
+  if(wa){g.fillStyle="#fff";g.font="600 42px sans-serif";g.fillText("WhatsApp par order karein: "+wa,W/2,H-60,980)}}
+ el.addEventListener("input",draw);el.addEventListener("change",function(e){if(e.target.tagName==="SELECT")draw()});
  $("#p-f").onchange=async function(e){var f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){say($("#p-m"),"Ye file photo nahi hai. JPG ya PNG chuniye.");return}
   try{img=await readImg(f);say($("#p-m"),"",true);draw()}catch(_){say($("#p-m"),"Ye photo khul nahi paayi. Dusri photo try kijiye.")}};
- $("#p-d").onclick=function(){var m=$("#p-m");if(!img){say(m,"Pehle product ki photo chuniye.");return}if(!$("#p-n").value.trim()){say(m,"Product ka naam daaliye.");return}
-  $("#p-c").toBlob(function(b){if(!b){say(m,"Poster nahi ban paaya. Chhoti photo try kijiye.");return}var u=URL.createObjectURL(b);save(u,"poster-1080.png");setTimeout(function(){URL.revokeObjectURL(u)},4000);say(m,"Poster download ho gaya.",true)},"image/png")};
+ $("#p-d").onclick=function(){var m=$("#p-m");if(!img){say(m,"Pehle product ki photo chuniye.");return}if(!$("#p-n").value.trim()){say(m,"Product ka naam daaliye.");return}savePng($("#p-cv"),"poster-"+$("#p-z").value+".png",m)};
  draw();
 }
 
+/* ---------- 11. Photo se PDF ---------- */
+function buildPdf(pages,mode){
+ var enc=new TextEncoder(),parts=[],offs=[],len=0;
+ function push(x){var b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length}
+ function obj(n,body){offs[n]=len;push(n+" 0 obj\n"+body+"\nendobj\n")}
+ push("%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Kids ["+pages.map(function(p,i){return (3+3*i)+" 0 R"}).join(" ")+"] /Count "+pages.length+" >>");
+ pages.forEach(function(p,i){var po=3+3*i,co=po+1,io=po+2,pw,ph,iw,ih,ix,iy;
+  if(mode==="a4"){pw=595.28;ph=841.89;var mg=24,s=Math.min((pw-2*mg)/p.w,(ph-2*mg)/p.h);iw=p.w*s;ih=p.h*s;ix=(pw-iw)/2;iy=(ph-ih)/2}else{pw=p.w*0.75;ph=p.h*0.75;iw=pw;ih=ph;ix=0;iy=0}
+  obj(po,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pw.toFixed(2)+" "+ph.toFixed(2)+"] /Resources << /XObject << /Im0 "+io+" 0 R >> >> /Contents "+co+" 0 R >>");
+  var cs="q "+iw.toFixed(2)+" 0 0 "+ih.toFixed(2)+" "+ix.toFixed(2)+" "+iy.toFixed(2)+" cm /Im0 Do Q";
+  obj(co,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+  offs[io]=len;push(io+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.bytes.length+" >>\nstream\n");push(p.bytes);push("\nendstream\nendobj\n")});
+ var xr=len,N=2+3*pages.length,x="xref\n0 "+(N+1)+"\n0000000000 65535 f \n";for(var i=1;i<=N;i++)x+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+ push(x+"trailer\n<< /Size "+(N+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"});
+}
+function toolPdf(el){
+ var $=function(s){return el.querySelector(s)},files=[];
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Photos chuniye (ek ya zyada)<input class="ft-in" type="file" id="pd-f" accept="image/*" multiple></label><div class="ft-list" id="pd-l"></div>'+
+ '<div class="ft-row"><label class="ft-l">Page<select class="ft-in" id="pd-p"><option value="a4">A4 page me fit</option><option value="img">Photo ke size ka page</option></select></label><label class="ft-l">Quality<select class="ft-in" id="pd-q"><option value="0.85">Achhi quality</option><option value="0.65">Chhoti file</option></select></label></div>'+
+ '<label class="ft-l">PDF ka zyada se zyada size KB (optional)<input class="ft-in" id="pd-k" type="number" min="20" max="20000" inputmode="numeric" placeholder="jaise 200"></label>'+
+ '<button type="button" class="btn" id="pd-go">PDF banao</button><p class="ft-msg" id="pd-m" role="status"></p><div id="pd-o" hidden><p class="ft-big2" id="pd-s"></p><button type="button" class="btn" id="pd-d">PDF download karo</button></div>'+
+ '<p class="ft-small">Aadhaar, marksheet ya form ke documents ki photo se PDF banane ke liye. Pages usi order me judenge jo upar dikh raha hai.</p></div>';
+ var blob=null;
+ function list(){$("#pd-l").innerHTML=files.map(function(f,i){return '<div class="ft-item"><span class="ft-small">'+(i+1)+'. '+h(f.name)+'</span><div class="ft-act"><button type="button" class="btn ghost sm" data-a="up" data-i="'+i+'">Upar</button><button type="button" class="btn ghost sm" data-a="dn" data-i="'+i+'">Neeche</button><button type="button" class="btn ghost sm" data-a="rm" data-i="'+i+'">Hatao</button></div></div>'}).join("")}
+ $("#pd-f").onchange=function(e){files=files.concat(Array.from(e.target.files).filter(function(f){return /^image\//.test(f.type)}));e.target.value="";list()};
+ $("#pd-l").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i;if(b.dataset.a==="rm")files.splice(i,1);else if(b.dataset.a==="up"&&i>0){var t=files[i];files[i]=files[i-1];files[i-1]=t}else if(b.dataset.a==="dn"&&i<files.length-1){var t2=files[i];files[i]=files[i+1];files[i+1]=t2}list()};
+ $("#pd-go").onclick=async function(){var m=$("#pd-m");if(!files.length){say(m,"Pehle kam se kam ek photo chuniye.");return}
+  var maxKB=+$("#pd-k").value||0,q=+$("#pd-q").value,scale=1,imgs=[];say(m,"PDF ban rahi hai...",true);$("#pd-o").hidden=true;
+  try{for(var i=0;i<files.length;i++)imgs.push(await readImg(files[i]))}catch(_){say(m,"Koi photo khul nahi paayi. Sirf JPG ya PNG photo chuniye.");return}
+  async function make(q,scale){var pages=[];for(var i=0;i<imgs.length;i++){var im=imgs[i],mx=Math.max(im.naturalWidth,im.naturalHeight),s=Math.min(1,1800*scale/mx),w=Math.max(1,Math.round(im.naturalWidth*s)),hh=Math.max(1,Math.round(im.naturalHeight*s)),c=document.createElement("canvas");c.width=w;c.height=hh;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,hh);g.drawImage(im,0,0,w,hh);
+    var b=await new Promise(function(r){c.toBlob(r,"image/jpeg",q)});if(!b)throw new Error("blob");pages.push({w:w,h:hh,bytes:new Uint8Array(await b.arrayBuffer())})}return buildPdf(pages,$("#pd-p").value)}
+  try{var out=await make(q,scale);
+   for(var t=0;t<8&&maxKB&&out.size>maxKB*1024;t++){scale*=.85;q=Math.max(.3,q-.06);out=await make(q,scale)}
+   if(maxKB&&out.size>maxKB*1024){say(m,"Itni chhoti limit me PDF nahi bani ("+(out.size/1024).toFixed(0)+" KB tak hi ghat paayi). Limit badhaiye ya kam photos chuniye.");return}
+   blob=out;$("#pd-s").textContent="Taiyaar: "+imgs.length+" page, "+(out.size/1024).toFixed(1)+" KB";$("#pd-o").hidden=false;say(m,"Ho gaya. Neeche download dabaiye.",true)}
+  catch(_){say(m,"PDF nahi ban paayi. Chhoti ya kam photos se dobara try kijiye.")}};
+ $("#pd-d").onclick=function(){if(blob)saveBlob(blob,"documents.pdf")};
+}
+
+/* ---------- 12. Bill maker ---------- */
+function toolBill(el){
+ var $=function(s){return el.querySelector(s)},items=[],BK="gt_ft_billno",SK="gt_ft_shop";
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Dukaan ka naam<input class="ft-in" id="b-s" maxlength="40" placeholder="jaise Sharma General Store"></label><label class="ft-l">Graahak ka naam (optional)<input class="ft-in" id="b-c" maxlength="40" placeholder="jaise Ramesh ji"></label>'+
+ '<div class="ft-row"><label class="ft-l">Saman<input class="ft-in" id="b-i" maxlength="30" placeholder="jaise Chini"></label><label class="ft-l">Matra<input class="ft-in" id="b-q" inputmode="decimal" placeholder="jaise 2"></label></div>'+
+ '<label class="ft-l">Rate (Rs)<input class="ft-in" id="b-r" inputmode="decimal" placeholder="jaise 45"></label>'+
+ '<button type="button" class="btn ghost" id="b-add">Saman jodo</button><p class="ft-msg" id="b-m" role="status"></p><div class="ft-list" id="b-l"></div>'+
+ '<div class="ft-row"><label class="ft-l">Chhoot (Rs, optional)<input class="ft-in" id="b-d" inputmode="decimal" placeholder="0"></label><label class="ft-l">GST % (optional)<input class="ft-in" id="b-g" inputmode="decimal" placeholder="0"></label></div>'+
+ '<div class="ft-total"><span>Kul rakam</span><b id="b-t">Rs 0</b></div>'+
+ '<div class="ft-act"><button type="button" class="btn" id="b-go">Bill download (PNG)</button><a class="btn ghost" id="b-wa" target="_blank" rel="noopener">WhatsApp par bhejo</a></div></div>';
+ var sv=ls.get(SK,"");if(sv)$("#b-s").value=sv;
+ function calc(){var sub=items.reduce(function(s,x){return s+x.q*x.r},0),d=Math.min(Math.max(parseFloat($("#b-d").value)||0,0),sub),g=Math.max(parseFloat($("#b-g").value)||0,0),gst=(sub-d)*g/100;return {sub:sub,d:d,g:g,gst:gst,tot:sub-d+gst}}
+ function waText(c,no){var L=["*"+($("#b-s").value.trim()||"Bill")+"*","Bill no: "+no];if($("#b-c").value.trim())L.push("Graahak: "+$("#b-c").value.trim());L.push("");items.forEach(function(x){L.push(x.n+" - "+x.q+" x "+x.r+" = "+inr(x.q*x.r))});L.push("");if(c.d)L.push("Chhoot: -"+inr(c.d));if(c.g)L.push("GST "+c.g+"%: "+inr(c.gst));L.push("*Kul: "+inr(c.tot)+"*","Dhanyavaad!");return L.join("\n")}
+ function render(){$("#b-l").innerHTML=items.length?items.map(function(x,i){return '<div class="ft-item"><div><b>'+h(x.n)+'</b><div class="ft-small">'+h(x.q)+' x '+h(inr(x.r))+' = '+h(inr(x.q*x.r))+'</div></div><button type="button" class="btn ghost sm" data-i="'+i+'">Hatao</button></div>'}).join(""):'<p class="ft-small">Abhi koi saman nahi joda.</p>';
+  var c=calc();$("#b-t").textContent=inr(c.tot);$("#b-wa").href="https://wa.me/?text="+encodeURIComponent(waText(c,(ls.get(BK,0)+1)))}
+ $("#b-add").onclick=function(){var m=$("#b-m"),n=$("#b-i").value.trim(),q=parseFloat($("#b-q").value.replace(",",".")),r=parseFloat($("#b-r").value.replace(",","."));
+  if(!n){say(m,"Saman ka naam daaliye.");return}if(!(q>0)||!(r>=0)||q>100000||r>10000000){say(m,"Matra aur rate sahi daaliye.");return}if(items.length>=30){say(m,"Ek bill me 30 se zyada saman nahi jod sakte.");return}
+  items.push({n:n,q:q,r:r});$("#b-i").value="";$("#b-q").value="";$("#b-r").value="";say(m,"Jod diya.",true);render()};
+ $("#b-l").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)return;items.splice(+b.dataset.i,1);render()};
+ el.addEventListener("input",function(e){if(e.target.id==="b-d"||e.target.id==="b-g"||e.target.id==="b-c"||e.target.id==="b-s")render()});
+ $("#b-go").onclick=function(){var m=$("#b-m");if(!items.length){say(m,"Pehle kam se kam ek saman jodiye.");return}var shop=$("#b-s").value.trim();if(!shop){say(m,"Dukaan ka naam daaliye.");return}
+  ls.set(SK,shop);var no=ls.get(BK,0)+1;ls.set(BK,no);var c=calc(),W=1080,rowH=70,H=330+items.length*rowH+(c.d?70:0)+(c.g?70:0)+260,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#111";g.textAlign="center";fitText(g,shop,"800",72,32,960,"'Playfair Display',Georgia,serif");g.fillText(shop,W/2,110,960);
+  g.font="500 34px sans-serif";g.fillStyle="#555";g.fillText("Bill no: "+no+"   |   "+new Date().toLocaleDateString("en-IN"),W/2,170);var cn=$("#b-c").value.trim();if(cn){g.fillText("Graahak: "+cn,W/2,220)}
+  var y=270;g.fillStyle="#12210f";g.fillRect(40,y,W-80,64);g.fillStyle="#fff";g.font="700 32px sans-serif";g.textAlign="left";g.fillText("Saman",60,y+43);g.textAlign="right";g.fillText("Matra",640,y+43);g.fillText("Rate",820,y+43);g.fillText("Rakam",W-60,y+43);y+=64;
+  items.forEach(function(x,i){if(i%2){g.fillStyle="#f2f6ee";g.fillRect(40,y,W-80,rowH)}g.fillStyle="#111";g.font="500 32px sans-serif";g.textAlign="left";g.fillText(x.n,60,y+46,520);g.textAlign="right";g.fillText(String(x.q),640,y+46);g.fillText(inr(x.r),820,y+46);g.fillText(inr(x.q*x.r),W-60,y+46);y+=rowH});
+  g.fillStyle="#12210f";g.fillRect(40,y+10,W-80,3);y+=60;g.font="600 34px sans-serif";g.fillStyle="#111";g.textAlign="right";g.fillText("Jod: "+inr(c.sub),W-60,y);
+  if(c.d){y+=70;g.fillText("Chhoot: -"+inr(c.d),W-60,y)}if(c.g){y+=70;g.fillText("GST "+c.g+"%: "+inr(c.gst),W-60,y)}
+  y+=90;g.font="800 56px sans-serif";g.fillText("Kul: "+inr(c.tot),W-60,y);g.textAlign="center";g.fillStyle="#666";g.font="500 30px sans-serif";g.fillText("Dhanyavaad! Phir padhariye.",W/2,H-50);
+  savePng(cv,"bill-"+no+".png",m);render()};
+ render();
+}
+
+/* ---------- 13. Hisaab calculators ---------- */
+function toolCalc(el){
+ var $=function(s){return el.querySelector(s)};
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Kya nikalna hai?<select class="ft-in" id="c-m"><option value="age">Umar (is date tak) - sarkari forms ke liye</option><option value="emi">EMI (kist)</option><option value="gst">GST aur discount</option><option value="pl">Munafa ya ghaata</option></select></label><div id="c-f" class="ft-form"></div><p class="ft-msg" id="c-e" role="status"></p><div id="c-r" class="ft-sum" hidden></div></div>';
+ var F={
+  age:{f:'<label class="ft-l">Janm tithi<input class="ft-in" type="date" id="a1"></label><label class="ft-l">Is date tak<input class="ft-in" type="date" id="a2"></label>',go:function(){var a=$("#a1").value,b=$("#a2").value;if(!a||!b)return "Dono date chuniye.";var d1=new Date(a+"T00:00:00"),d2=new Date(b+"T00:00:00");if(isNaN(d1)||isNaN(d2))return "Date sahi nahi hai.";if(d2<d1)return "Janm tithi, 'is date tak' se pehle ki honi chahiye.";
+   var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate()}if(m<0){y--;m+=12}return "Umar: "+y+" saal, "+m+" mahine, "+d+" din"}},
+  emi:{f:'<label class="ft-l">Loan rakam (Rs)<input class="ft-in" id="e1" inputmode="decimal" placeholder="jaise 100000"></label><label class="ft-l">Saalana byaaj (%)<input class="ft-in" id="e2" inputmode="decimal" placeholder="jaise 12"></label><label class="ft-l">Kitne mahine<input class="ft-in" id="e3" inputmode="numeric" placeholder="jaise 24"></label>',go:function(){var P=parseFloat($("#e1").value),R=parseFloat($("#e2").value),N=parseInt($("#e3").value,10);if(!(P>0)||!(R>=0)||!(N>0)||N>600)return "Rakam, byaaj aur mahine sahi daaliye (mahine 1 se 600).";var r=R/1200,E=r===0?P/N:P*r*Math.pow(1+r,N)/(Math.pow(1+r,N)-1);E=Math.round(E*100)/100;var T=E*N;return "Har mahine kist: "+inr(E)+"\nKul dena: "+inr(T)+"\nKul byaaj: "+inr(T-P)}},
+  gst:{f:'<label class="ft-l">Rakam (Rs)<input class="ft-in" id="g1" inputmode="decimal" placeholder="jaise 1000"></label><label class="ft-l">GST %<input class="ft-in" id="g2" inputmode="decimal" placeholder="jaise 18"></label><label class="ft-l">Kya karna hai<select class="ft-in" id="g3"><option value="add">GST jodo</option><option value="rem">GST nikalo (rakam me GST shamil hai)</option></select></label><label class="ft-l">Discount % (GST se pehle, optional)<input class="ft-in" id="g4" inputmode="decimal" placeholder="0"></label>',go:function(){var A=parseFloat($("#g1").value),G=parseFloat($("#g2").value),D=parseFloat($("#g4").value)||0;if(!(A>0)||!(G>=0)||D<0||D>100)return "Rakam, GST % aur discount % sahi daaliye.";
+   if($("#g3").value==="rem"){var base=A/(1+G/100);return "GST se pehle ki rakam: "+inr(base)+"\nGST: "+inr(A-base)+"\nKul: "+inr(A)}var b=A*(1-D/100),gs=b*G/100;return (D?"Discount ke baad: "+inr(b)+"\n":"")+"GST ("+G+"%): "+inr(gs)+"\nKul rakam: "+inr(b+gs)}},
+  pl:{f:'<label class="ft-l">Kharid keemat (Rs)<input class="ft-in" id="p1" inputmode="decimal" placeholder="jaise 80"></label><label class="ft-l">Bechne ki keemat (Rs)<input class="ft-in" id="p2" inputmode="decimal" placeholder="jaise 100"></label>',go:function(){var C=parseFloat($("#p1").value),S=parseFloat($("#p2").value);if(!(C>0)||!(S>=0))return "Dono keemat sahi daaliye.";var d=S-C,pc=d/C*100;return (d>=0?"Munafa: ":"Ghaata: ")+inr(Math.abs(d))+"\nPratishat (kharid par): "+Math.abs(pc).toFixed(2)+"%"}}};
+ function show(){var k=$("#c-m").value;$("#c-f").innerHTML=F[k].f+'<button type="button" class="btn" id="c-go">Nikalo</button>';$("#c-r").hidden=true;$("#c-e").textContent="";
+  if(k==="age"){var t=new Date(),p=function(n){return String(n).padStart(2,"0")};$("#a2").value=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate())}
+  $("#c-go").onclick=function(){var r=F[k].go();if(/^(Umar|Har mahine|GST se|Discount ke|GST \(|Munafa|Ghaata)/.test(r)){$("#c-e").textContent="";$("#c-r").textContent=r;$("#c-r").hidden=false}else{$("#c-r").hidden=true;say($("#c-e"),r)}}}
+ $("#c-m").onchange=show;show();
+}
+
+/* ---------- 14. WhatsApp link aur QR ---------- */
+function toolWaLink(el){
+ var $=function(s){return el.querySelector(s)},link="",cur=null;
+ el.innerHTML='<div class="ft-form"><label class="ft-l">WhatsApp number<input class="ft-in" id="w-n" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label><label class="ft-l">Pehle se likha message (optional)<textarea class="ft-in" id="w-t" placeholder="jaise Namaste, mujhe order karna hai"></textarea></label>'+
+ '<button type="button" class="btn" id="w-go">Link aur QR banao</button><p class="ft-msg" id="w-m" role="status"></p>'+
+ '<div id="w-o" hidden><p class="ft-small" id="w-l"></p><canvas id="w-c" class="ft-prev" aria-label="WhatsApp QR"></canvas><div class="ft-act"><button type="button" class="btn ghost" id="w-cp">Link copy karo</button><a class="btn ghost" id="w-te" target="_blank" rel="noopener">Link kholkar dekho</a><button type="button" class="btn" id="w-d">QR download</button></div></div></div>';
+ $("#w-go").onclick=async function(){var m=$("#w-m"),num=phone91($("#w-n").value),t=$("#w-t").value.trim();
+  if(!num){say(m,"Number 10 anko ka hona chahiye (ya 91 ke saath 12 anko ka).");return}
+  link="https://wa.me/"+num+(t?"?text="+encodeURIComponent(t):"");say(m,"Ban raha hai...",true);
+  try{cur=await qrCanvas(link,560)}catch(e){say(m,"QR library load nahi hui. Internet check karke dobara dabaiye. Link phir bhi neeche mil jayega.");$("#w-l").textContent=link;$("#w-te").href=link;$("#w-o").hidden=false;$("#w-c").width=1;$("#w-c").height=1;return}
+  var card=qrCard(cur,"WhatsApp par message karein","+"+num),c=$("#w-c");c.width=card.width;c.height=card.height;c.getContext("2d").drawImage(card,0,0);
+  $("#w-l").textContent=link;$("#w-te").href=link;$("#w-o").hidden=false;say(m,"Taiyaar hai. Ek baar link kholkar test kijiye.",true)};
+ $("#w-cp").onclick=function(){copyText(link,$("#w-m"))};$("#w-d").onclick=function(){savePng($("#w-c"),"whatsapp-qr.png",$("#w-m"))};
+}
+
+/* ---------- 15. Rate list poster ---------- */
+function toolRate(el){
+ var $=function(s){return el.querySelector(s)};
+ el.innerHTML='<div class="ft-form"><label class="ft-l">Dukaan ka naam<input class="ft-in" id="r-s" maxlength="40" placeholder="jaise Sharma General Store"></label><label class="ft-l">Heading<input class="ft-in" id="r-h" maxlength="30" value="Aaj ka rate"></label>'+
+ '<label class="ft-l">Saman - keemat (har line me ek)<textarea class="ft-in" id="r-t" placeholder="Chini - 45/kg&#10;Atta - 38/kg&#10;Chai patti - 120/250g"></textarea></label>'+
+ '<label class="ft-l">Phone ya WhatsApp (optional)<input class="ft-in" id="r-w" inputmode="tel" maxlength="14" placeholder="10 anko ka number"></label>'+
+ '<div class="ft-row"><label class="ft-l">Rang<select class="ft-in" id="r-c">'+themeOpts()+'</select></label><label class="ft-l">Size<select class="ft-in" id="r-z"><option value="1080">Square 1080 x 1080</option><option value="1920">Story 1080 x 1920</option></select></label></div>'+
+ '<div class="ft-act"><button type="button" class="btn" id="r-go">Poster banao</button><button type="button" class="btn ghost" id="r-ex">Namoona bharo</button></div><p class="ft-msg" id="r-m" role="status"></p>'+
+ '<div id="r-o" hidden><canvas id="r-cv" class="ft-prev" aria-label="Rate list poster"></canvas><button type="button" class="btn" id="r-d">Download (PNG)</button></div></div>';
+ function parse(){var out=[],bad=[];$("#r-t").value.split("\n").forEach(function(l,i){l=l.trim();if(!l)return;var m=l.match(/^(.+?)\s*[-–:=]\s*(.+)$/);if(!m||!m[1].trim()||!m[2].trim()){bad.push(i+1);return}out.push([m[1].trim(),m[2].trim()])});return {out:out,bad:bad}}
+ $("#r-ex").onclick=function(){$("#r-t").value="Chini - 45/kg\nAtta - 38/kg\nChawal - 60/kg\nArhar dal - 140/kg\nSarson tel - 160/litre\nChai patti - 120/250g";$("#r-s").value=$("#r-s").value||"Sharma General Store"};
+ $("#r-go").onclick=function(){var m=$("#r-m"),r=parse(),shop=$("#r-s").value.trim();
+  if(!shop){say(m,"Dukaan ka naam daaliye.");return}
+  if(r.bad.length){say(m,"Line "+r.bad.join(", ")+" sahi nahi hai. Aise likhiye: Saman - keemat");return}
+  if(!r.out.length){say(m,"Kam se kam ek line likhiye: Saman - keemat");return}
+  if(r.out.length>16){say(m,"Ek poster me 16 se zyada saman nahi aate. Kuch kam kijiye.");return}
+  var W=1080,H=+$("#r-z").value,t=THEMES[$("#r-c").value],cv=$("#r-cv");cv.width=W;cv.height=H;var g=cv.getContext("2d");bgGrad(g,W,H,t);
+  g.textAlign="center";g.fillStyle="#fff";fitText(g,shop,"800",84,34,960,"'Playfair Display',Georgia,serif");g.fillText(shop,W/2,140,960);
+  var hd=$("#r-h").value.trim()||"Rate list";g.fillStyle=t.acc;fitText(g,hd,"700",56,28,900);g.fillText(hd,W/2,215,900);
+  var top=270,bottom=H-($("#r-w").value.trim()?150:80),n=r.out.length,rh=Math.min(H>1080?160:110,(bottom-top)/n);
+  r.out.forEach(function(x,i){var y=top+i*rh;g.fillStyle=i%2?"rgba(255,255,255,.10)":"rgba(255,255,255,.18)";rr(g,60,y,W-120,rh-10,24);g.fill();
+   var fs=Math.min(H>1080?60:50,Math.floor(rh*.5));g.textAlign="left";g.fillStyle="#fff";g.font="700 "+fs+"px sans-serif";g.fillText(x[0],90,y+(rh-10)/2+fs*.35,560);
+   g.textAlign="right";g.fillStyle=t.acc;g.font="800 "+fs+"px sans-serif";g.fillText("₹ "+x[1],W-90,y+(rh-10)/2+fs*.35,380)});
+  var wa=$("#r-w").value.trim();if(wa){g.textAlign="center";g.fillStyle="#fff";g.font="600 44px sans-serif";g.fillText("Phone / WhatsApp: "+wa,W/2,H-70,980)}
+  $("#r-o").hidden=false;say(m,"Poster taiyaar hai. Neeche download dabaiye.",true)};
+ $("#r-d").onclick=function(){savePng($("#r-cv"),"rate-list.png",$("#r-m"))};
+}
+
 /* ---------- page shell ---------- */
+var CATS=[["all","Sab"],["forms","Forms"],["dukaan","Dukaan"],["padhai","Padhai"]];
 var TL=[
- {t:"Sarkari photo resizer",d:"Photo ko size aur KB limit me badlo",i:"image",f:toolPhoto},
- {t:"UPI QR maker",d:"Dukaan ka UPI QR banao",i:"qr",f:toolQR},
- {t:"Munshi hisaab",d:"Udhaar ka hisaab aur reminder",i:"book",f:toolLedger},
- {t:"Bolkar likho",d:"Bolo, text ban jayega",i:"mic",f:toolSTT},
- {t:"Text ko awaaz",d:"Likha hua text sunaiye",i:"speaker",f:toolTTS},
- {t:"Notes se quiz",d:"Notes se sawal banao",i:"help",f:toolQuiz},
- {t:"Chhota saar",d:"Lamba text, chhota saar",i:"list",f:toolSummary},
- {t:"Last date yaad dilao",d:"Countdown aur reminder",i:"clock",f:toolDeadline},
- {t:"FAQ bot builder",d:"Sawal-jawab ka bot banao",i:"agent",f:toolFaq},
- {t:"Product poster maker",d:"1080x1080 poster banao",i:"camera",f:toolPoster}];
+ {t:"Sarkari photo resizer",d:"Photo ko size aur KB limit me badlo",i:"image",c:"forms",f:toolPhoto},
+ {t:"Photo se PDF",d:"Documents ki photo se PDF banao",i:"layers",c:"forms",f:toolPdf},
+ {t:"Hisaab calculators",d:"Umar, EMI, GST, munafa",i:"list",c:"forms dukaan",f:toolCalc},
+ {t:"UPI QR maker",d:"Dukaan ka UPI QR aur poster",i:"qr",c:"dukaan",f:toolQR},
+ {t:"Munshi hisaab",d:"Udhaar ka hisaab aur reminder",i:"book",c:"dukaan",f:toolLedger},
+ {t:"Bill maker",d:"Saman ka bill banao aur bhejo",i:"dl",c:"dukaan",f:toolBill},
+ {t:"Product poster maker",d:"Offer ka poster banao",i:"camera",c:"dukaan",f:toolPoster},
+ {t:"Rate list poster",d:"Keemat ki list ka poster",i:"flow",c:"dukaan",f:toolRate},
+ {t:"WhatsApp link aur QR",d:"Seedha chat ka link aur QR",i:"chat",c:"dukaan",f:toolWaLink},
+ {t:"FAQ bot builder",d:"Sawal-jawab ka bot banao",i:"agent",c:"dukaan",f:toolFaq},
+ {t:"Notes se quiz",d:"Notes se sawal banao",i:"help",c:"padhai",f:toolQuiz},
+ {t:"Chhota saar",d:"Lamba text, chhota saar",i:"spark",c:"padhai",f:toolSummary},
+ {t:"Last date yaad dilao",d:"Countdown aur calendar reminder",i:"clock",c:"padhai forms",f:toolDeadline},
+ {t:"Bolkar likho",d:"Bolo, text ban jayega",i:"mic",c:"padhai",f:toolSTT},
+ {t:"Text ko awaaz",d:"Likha hua text sunaiye",i:"speaker",c:"padhai",f:toolTTS}];
 var cur=null,icon=function(k){try{return I(k)}catch(e){return ""}};
-Q("#ftg").innerHTML=TL.map(function(x,n){return '<button type="button" class="ftb" data-n="'+n+'" aria-pressed="false"><span class="ic">'+icon(x.i)+'</span><b>'+h(x.t)+'</b><small>'+h(x.d)+'</small></button>'}).join("");
+Q("#ftc").innerHTML=CATS.map(function(c,i){return '<button type="button" data-c="'+c[0]+'" aria-pressed="'+(i===0)+'" class="'+(i===0?"on":"")+'">'+c[1]+'</button>'}).join("");
+Q("#ftg").innerHTML=TL.map(function(x,n){return '<button type="button" class="ftb" data-n="'+n+'" data-c="'+x.c+'" aria-pressed="false"><span class="ic">'+icon(x.i)+'</span><b>'+h(x.t)+'</b><small>'+h(x.d)+'</small></button>'}).join("");
+Q("#ftc").onclick=function(e){var b=e.target.closest("button");if(!b)return;var c=b.dataset.c;Q("#ftc").querySelectorAll("button").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+ root.querySelectorAll(".ftb").forEach(function(x){x.hidden=!(c==="all"||x.dataset.c.split(" ").indexOf(c)>=0)})};
+Q("#ft-share").href="https://wa.me/?text="+encodeURIComponent("Ye muft tools dekho (photo resize, UPI QR, bill, PDF aur bahut kuch): "+location.href.split("#")[0]+"#freetools");
 function open(n){if(cur&&cur.stop){try{cur.stop()}catch(e){}}
  Q("#ftp").innerHTML='<h3>'+h(TL[n].t)+'</h3><p class="ft-small">Rule-based tool hai, AI model nahi. Ye aapke phone par chalta hai.</p><div id="ft-body"></div>';
  cur=TL[n].f(Q("#ft-body"))||{};
@@ -1345,7 +1580,7 @@ window.adGo=(c,n)=>{openTool(c,n,n)};
 const PS=[...Object.values(IMG),...Object.values(ADIMG)];
 const mt=a=>'<div class="mt">'+a.concat(a).map(u=>`<img src="${u}" alt="" decoding="async">`).join("")+"</div>";
 $("#mr1").innerHTML=mt(PS.slice(0,13));$("#mr2").innerHTML=mt(PS.slice(12));
-BIMG.freetools=BIMG.files||BIMG.chat;const BN=[["Image Studio","image","Text to Image","Turn words into photoreal images with FLUX models.","image"],["Video Studio","video","Text to Video","Cinematic clips from a prompt or a photo.","video"],["Audio Studio","audio","Voiceover","Speak any text, in English or Hindi.","audio"],["Chat & Code","chat","AI Chat","Ask anything and get code written.","chat"],["Agents","agents","Automations","Build n8n-style workflows.","flow"],["My Files","files","Upscale","Every generation, saved to your account.","layers"],["Free Tools","freetools","Free","10 muft tools jo seedha phone par chalte hain.","bolt"]];
+BIMG.freetools=BIMG.files||BIMG.chat;const BN=[["Image Studio","image","Text to Image","Turn words into photoreal images with FLUX models.","image"],["Video Studio","video","Text to Video","Cinematic clips from a prompt or a photo.","video"],["Audio Studio","audio","Voiceover","Speak any text, in English or Hindi.","audio"],["Chat & Code","chat","AI Chat","Ask anything and get code written.","chat"],["Agents","agents","Automations","Build n8n-style workflows.","flow"],["My Files","files","Upscale","Every generation, saved to your account.","layers"],["Free Tools","freetools","Free","15 muft tools jo seedha phone par chalte hain.","bolt"]];
 $("#bento").innerHTML=BN.map((b,i)=>`<a class="bt b${i}" href="#${b[1]}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.08) 62%),url(${BIMG[b[1]]||""})"><span class="bi">${I(b[4])}</span><h3>${b[0].replace("&","&amp;")}</h3><p>${b[3]}</p><span class="bgo">Open ${I("arrow")}</span></a>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll("section .wrap>*").forEach(e=>{e.classList.add("rv");io.observe(e)});
