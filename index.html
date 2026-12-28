@@ -593,7 +593,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="sp"></div>
 <span class="credit"><span data-ic="bolt" class="ic" style="color:var(--acc2)"></span><b id="cr">50</b> credits</span>
 <button class="btn ghost" id="authBtn">Sign in</button>
-<div class="pm" id="pm" hidden><div class="pmh"><span id="pma"></span><div><b id="pmn">User</b><small id="pme"></small></div></div><div class="pmc"><span data-ic="bolt" class="ic" style="color:var(--acc2)"></span><b id="pmc">0</b> credits<a href="#pricing">Top up</a></div><button id="mcr">My creations</button><button id="mpf">Edit profile</button><a href="#pricing">Plans</a><button id="lo">Sign out</button></div>
+<div class="pm" id="pm" hidden><div class="pmh"><span id="pma"></span><div><b id="pmn">User</b><small id="pme"></small></div></div><div class="pmc"><span data-ic="bolt" class="ic" style="color:var(--acc2)"></span><b id="pmc">0</b> credits<a href="#earn">Earn</a><a href="#pricing">Top up</a></div><button id="mcr">My creations</button><button id="mpf">Edit profile</button><a href="#pricing">Plans</a><button id="lo">Sign out</button></div>
 <a class="btn" id="upg" href="#pricing">Upgrade</a>
 </div></nav>
 <div class="pgnav" id="pgnav"><a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a><a href="#audio">Audio</a><a href="#chat">Chat &amp; Code</a><a href="#upscale">Upscale</a><a href="#reframe">Reframe</a><a href="#freetools">Free Tools</a><a href="#agents">Agents</a><a href="#files">Files</a><a href="#pricing">Pricing</a><button class="srch" id="sb2" type="button"><span data-ic="search" class="ic"></span><span>Search</span></button><button class="thb" id="th" type="button" aria-label="Day or night mode"></button></div>
@@ -689,11 +689,17 @@ section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 <div class="models" id="mods"></div>
 </div></section>
 
+<section id="earn"><div class="wrap"><h2>Client lao, kamai karo</h2><p class="sub">Apna business naam likho, ready content copy karo.</p>
+<div class="card"><input id="e-n" placeholder="Dukaan / brand ka naam"><input id="e-w" placeholder="Kya bechte ho (jaise mithai)"><input id="e-c" placeholder="Shehar"><input id="e-h" placeholder="Character (jaise 25 saal ka ladka, hari hoodie)">
+<div class="eb"><button class="btn" data-e="post">Social posts</button><button class="btn" data-e="out">Outreach script</button><button class="btn" data-e="ad">Ad copy</button><button class="btn" data-e="month">30-day pack</button><button class="btn" data-e="brand">Brand kit</button><button class="btn" data-e="prod">Product ad image</button><button class="btn" data-e="char">Same character image</button></div>
+<textarea id="e-o" rows="10" placeholder="Result yahan aayega"></textarea><button class="btn ghost" data-e="copy">Copy</button></div>
+<div class="card"><h3>Earning calculator</h3><label>Clients <input id="e-k" type="number" value="5"></label><label>Har client se ₹/month <input id="e-f" type="number" value="1500"></label><label>Aapka kharcha ₹/month <input id="e-x" type="number" value="299"></label><p id="e-r"></p><p class="sub">Ye andaza hai, guarantee nahi.</p></div>
+<div class="card"><h3>Client tracker</h3><input id="e-cn" placeholder="Client naam"><input id="e-cp" placeholder="Phone" inputmode="tel"><select id="e-cs"><option>Baat karni hai</option><option>Sample bheja</option><option>Follow up</option><option>Paid</option></select><button class="btn" data-e="add">Jodo</button><div id="e-l"></div></div></div></section>
+<style>#earn .card{margin-bottom:14px;padding:18px}#earn input,#earn select,#earn textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}.eb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}</style>
 <section id="pricing"><div class="wrap">
 <h2>Simple plans</h2><p class="sub">Use credits to generate images, video and audio.</p>
-<div class="bill"><span>Monthly</span><button class="tg" id="tg" aria-label="Yearly billing"></button><span>Yearly <b style="color:var(--acc2)">−30%</b></span></div>
 <div class="plans" id="plans"></div>
-<p class="note">Prices are in USD. Yearly billing saves 30%. Checkout is coming soon.</p>
+<div id="pay" class="note"></div><p class="note">Payment ke baad WhatsApp par screenshot bhejein. Plan check karke activate hoga.</p>
 </div></section>
 
 <section id="faq"><div class="wrap"><h2>FAQ</h2><div class="faq">
@@ -799,7 +805,7 @@ const REG=[
 const MD={Image:REG.filter(r=>r.m==="Image").map(r=>r.n),Video:REG.filter(r=>r.m==="Video").map(r=>r.n),Audio:REG.filter(r=>r.m==="Audio").map(r=>r.n)};
 const COST=Object.fromEntries(REG.map(r=>[r.n,r.c]));
 const QM={"1K":1,"2K":2,"4K":4,"720p":1,"1080p":2};
-let AVL={};
+let AVL={cfv:false,cfa:false,fal:false,gem:false,oai:false};
 const isAvail=r=>r.prov==="local"||AVL[r.prov]!==false;
 const qOpts=m=>m==="Image"?["1K","2K","4K"]:m==="Video"?["720p","1080p"]:[];
 const curReg=()=>REG.find(r=>r.n===$("#md").value);
@@ -812,16 +818,18 @@ function updCost(){const r=curReg(),md=document.querySelector("#mode .on").datas
  $("#go").innerHTML='<span class="ic">'+I("spark")+'</span>Generate'+(r.c===0?" \u00b7 Free":" \u00b7 "+tot+" credits");
  $("#mpn").textContent=r.n.replace(" (Free)","");
  const hd=r.n==="Voice HD";$("#vspw").style.display=hd?"":"none";["vvw","vrw","vpw"].forEach(i=>{$("#"+i).style.display=hd?"none":""})}
-const fillModels=m=>{const l=REG.filter(r=>r.m===m),av=l.filter(isAvail),keep=$("#md").value;$("#md").innerHTML=(av.length?av:l).map(r=>`<option value="${r.n}">${r.n}</option>`).join("");if([...$("#md").options].some(o=>o.value===keep))$("#md").value=keep;
+const hideOff=()=>document.querySelectorAll("#mods .mc").forEach(b=>{const r=REG.find(x=>x.n===b.dataset.n);if(r)b.style.display=isAvail(r)?"":"none"});
+const fillModels=m=>{hideOff();const l=REG.filter(r=>r.m===m),av=l.filter(isAvail),keep=$("#md").value;$("#md").innerHTML=(av.length?av:l).map(r=>`<option value="${r.n}">${r.n}</option>`).join("");if([...$("#md").options].some(o=>o.value===keep))$("#md").value=keep;
  const qs=qOpts(m),qk=$("#ql").value;$("#ql").innerHTML=qs.map(x=>`<option>${x}</option>`).join("");if(qs.includes(qk))$("#ql").value=qk;updCost()};fillModels("Image");
 $("#md").onchange=updCost;$("#n").onchange=updCost;$("#vd").onchange=updCost;$("#ql").onchange=updCost;
-function renderPicker(q){const mode=document.querySelector("#mode .on").dataset.m,qq=(q||"").toLowerCase();const l=REG.filter(r=>r.m===mode&&(!qq||(r.n+" "+r.d).toLowerCase().includes(qq)));
+function renderPicker(q){const mode=document.querySelector("#mode .on").dataset.m,qq=(q||"").toLowerCase();const l=REG.filter(r=>r.m===mode&&isAvail(r)&&(!qq||(r.n+" "+r.d).toLowerCase().includes(qq)));
  $("#mpl").innerHTML=l.map(r=>{const ok=isAvail(r);return `<button type="button" class="mi${ok?"":" off"}" data-n="${r.n}"${ok?"":" disabled"}><span class="mt1"><b>${r.n.replace(" (Free)","")}</b>${r.free?'<em class="fr">FREE</em>':""}${ok?"":'<em class="lk">Unavailable</em>'}</span><small>${r.d}</small><span class="cr">${r.c===0?"Free":r.c+" credits"}</span></button>`}).join("")||'<p class="note">No models found.</p>'}
 $("#mp").onclick=()=>{const p=$("#mpop");if(p.parentNode!==document.body)document.body.appendChild(p);p.hidden=!p.hidden;if(!p.hidden){$("#mps").value="";renderPicker("");$("#mps").focus()}};
 $("#mps").oninput=e=>renderPicker(e.target.value);
 $("#mpl").onclick=e=>{const b=e.target.closest(".mi");if(!b||b.disabled)return;$("#md").value=b.dataset.n;updCost();$("#mpop").hidden=true};
 document.addEventListener("click",e=>{if(!e.target.closest("#mpop,#mp"))$("#mpop").hidden=true});
 $("#mods").innerHTML=Object.entries(MD).map(([k,v])=>`<div class="mg">${k} models</div>`+v.map(m=>`<button class="mc" data-k="${k}" data-n="${m}"><i></i>${m.replace(" (Free)","")}${m.includes("(Free)")?"<em>FREE</em>":""}</button>`).join("")).join("");
+hideOff();
 $("#mq").innerHTML=[...M,...M].map(m=>`<span>${I("spark")}${m}</span>`).join("");
 const PV={Image:"",Video:"",Audio:""},PH={Image:"Describe the image you want to create...",Video:"Describe the video: scene, subject and camera motion...",Audio:"Type the text to speak (English or Hindi)..."};
 let curM="Image";const st0=document.querySelector("#create .studio");st0.dataset.m="Image";$("#pr").placeholder=PH.Image;
@@ -839,15 +847,18 @@ $("#go").onclick=()=>{
  if(!window.GT_API){cr-=4;$("#cr").textContent=cr;if(window.GT&&GT.spend)GT.spend(4)}
  runGen();
 };
-const P=[
-["Starter",5,"For light use",["250 credits / month","About 60 images","All free models","Standard speed"],0],
-["Creator",12,"For daily creators",["800 credits / month","About 200 images","Chat, code and voice","Character ID and upscale","Faster speed"],1],
-["Pro",25,"For serious projects",["2,200 credits / month","About 550 images","All models, newest first","Agents and automations","Priority speed"],0],
-["Studio",39,"For teams and heavy use",["5,000 credits / month","About 1,250 images","Everything in Pro","4K upscale","Commercial license"],0]];
-let yr=false;
-function plans(){$("#plans").innerHTML=P.map(p=>`<div class="plan ${p[4]?"hot":""}">${p[4]?'<span class="pill">MOST POPULAR</span>':""}<h3>${p[0]}</h3><p style="color:var(--mute);font-size:13px">${p[2]}</p><div class="price">$${+(p[1]*(yr?.7:1)).toFixed(1)}<small> /month${yr?", billed yearly":""}</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn ${p[4]?"":"ghost"}" data-p="${p[0]}">Get ${p[0]}</button></div>`).join("")}
-$("#tg").onclick=e=>{yr=!yr;e.currentTarget.classList.toggle("on");plans()};
-$("#plans").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(window.GT&&GT.ready&&!GT.user){window.openAuth();return}alert("Checkout is coming soon.")};
+// APNI DETAILS YAHAN BHARO
+const UPI_ID="";      // jaise "name@okaxis"
+const WA_NUMBER="";   // jaise "919876543210"
+const P=[["Free",0,"Try karne ke liye",["50 credits, ek baar","Free FLUX image models","Dukaan tools"]],
+["Creator",299,"Reels aur thumbnail creators",["600 credits / month","Image, Shorts, Thumbnail","Content pack aur ad copy"]],
+["Shop Pro",499,"Dukaandaar ke liye",["1200 credits / month","Poster, catalogue, website","GST bill aur cash book"],1],
+["Agency",1499,"Client ka kaam karne walon ke liye",["4000 credits / month","Sab tools","Client kaam ke liye use"]]];
+function plans(){$("#plans").innerHTML=P.map((p,i)=>`<div class="plan ${p[4]?"hot":""}">${p[4]?'<span class="pill">MOST POPULAR</span>':""}<h3>${p[0]}</h3><p style="color:var(--mute);font-size:13px">${p[2]}</p><div class="price">₹${p[1]}${p[1]?"<small>/month</small>":""}</div><ul>${p[3].map(x=>"<li>"+x+"</li>").join("")}</ul><button type="button" class="btn" data-i="${i}">${p[1]?"UPI se lo":"Free shuru karo"}</button></div>`).join("")}
+$("#plans").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(window.GT&&GT.ready&&!GT.user){window.openAuth();return}const p=P[b.dataset.i];if(!p[1]){location.hash="#image";return}
+ const box=$("#pay"),em=(window.GT&&GT.user&&GT.user.email)||"";
+ if(!UPI_ID||!WA_NUMBER){box.innerHTML="<p>Payment abhi setup ho raha hai. Thodi der baad try karein.</p>";return}
+ box.innerHTML=`<h3>${p[0]}: ₹${p[1]}</h3><p>UPI ID: <b>${UPI_ID}</b></p><p><a class="btn" href="upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=GrativeTools&am=${p[1]}&cu=INR&tn=${encodeURIComponent(p[0])}">1. UPI se pay karo</a> <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Maine "+p[0]+" (Rs "+p[1]+") pay kiya. Login email: "+em+". Screenshot bhej raha hoon.")}">2. WhatsApp par activate karao</a></p>`;box.scrollIntoView({block:"nearest"})};
 plans();
 // BACKEND: Worker URL (leave empty for demo mode).
 window.GT_API="https://rough-king-864d.bosssahil434.workers.dev";
@@ -866,7 +877,9 @@ async function runGen(){
   tiles.forEach((t,i)=>{const u=(d.urls||[])[i];if(!u){t.remove();return}t.classList.remove("load");t.style.background="#000";
    const k=d.type;t.dataset.u=u;t.dataset.p=$("#pr").value;t.dataset.e=k==="video"?"mp4":k==="audio"?"mp3":(u.startsWith("data:image/png")?"png":"jpg");
    t.innerHTML=(k==="video"?`<video src="${u}" controls playsinline loop style="width:100%;height:100%;object-fit:cover"></video>`:k==="audio"?`<audio src="${u}" controls style="width:100%;margin-top:40%"></audio>`:`<img src="${u}" alt="" style="width:100%;height:100%;object-fit:cover">`)+`<div class="ta"><button class="ib" data-a="dl" aria-label="Download" title="Download">${I("dl")}</button><button class="ib" data-a="cp" aria-label="Copy prompt" title="Copy prompt">${I("copy")}</button><button class="ib" data-a="rg" aria-label="Regenerate" title="Regenerate">${I("redo")}</button><button class="ib" data-a="sh" aria-label="Share" title="Share">${I("share")}</button><button class="ib" data-a="rm" aria-label="Delete" title="Delete">${I("trash")}</button></div>`;if(k==="image"){const q=$("#ql").value,L=q==="4K"?3840:q==="2K"?2048:0;if(L)upTile(t,u,L)}});
- }catch(e){$("#out").innerHTML='<p class="note" style="grid-column:1/-1">'+String(e.message).replace(/</g,"&lt;")+"</p>"}
+ }catch(e){const m=String(e.message),r=curReg(),paid=r&&!r.free&&!/sign in|not enough credits/i.test(m);
+  $("#out").innerHTML='<div class="note" style="grid-column:1/-1"><p>'+(paid?"Ye premium model abhi busy hai. Free model se turant banaiye.":m.replace(/</g,"&lt;"))+'</p>'+(paid?'<button type="button" class="btn" id="fb">Free model use karo</button>':'')+'</div>';
+  if(paid)$("#fb").onclick=()=>{const f=REG.find(x=>x.m===r.m&&x.free);$("#md").value=f.n;updCost();$("#go").click()}}
 }
 window.openTool=(c,n,model)=>{
  if(ST[n]==="Soon"){toast(n+" is coming soon");return}
@@ -1017,7 +1030,7 @@ $("#fl2").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;co
  try{const d=await GT.getBlob(id);dlFile(d,"grativetools-"+id+"."+(b.dataset.k==="audio"?"mp3":"webp"))}catch(_){}};
 function banner(sel,key){const w=document.querySelector(sel+" .wrap");if(!w)return;let b=w.querySelector(":scope>.pbn");if(!b){b=document.createElement("div");b.className="pbn";w.prepend(b)}b.style.backgroundImage=`linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.1)),url(${BIMG[key]})`}
 const BK={freetools:["#freetools","files"],upscale:["#upscale","files"],reframe:["#reframe","image"],image:["#create","image"],video:["#create","video"],audio:["#create","audio"],chat:["#chat","chat"],agents:["#agents","agents"],files:["#files","files"]};
-const PG={freetools:["#freetools"],upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"]};
+const PG={freetools:["#freetools"],upscale:["#upscale"],reframe:["#reframe"],home:["header.hero",".marq","#pmq","#products","#how","#showcase","#feat","#tools","#models","#faq","#ctaw"],image:["#create"],video:["#create"],audio:["#create"],chat:["#chat"],agents:["#agents"],files:["#files"],pricing:["#pricing"],earn:["#earn"]};
 const ALIAS={create:"image",tools:"home",models:"home",faq:"home",feat:"home",top:"home",cta:"home"};
 const TTL={image:["Image Studio","Describe the image you want and press Generate."],video:["Video Studio","Describe a scene, choose a model and press Generate."],audio:["Audio Studio","Type your text and choose a voice."]};
 function render(){
@@ -2757,7 +2770,10 @@ var OLD=[
  {id:"deadline",t:"Last date yaad dilao",d:"Countdown aur calendar reminder",i:"clock",c:"daily",k:"deadline reminder calendar ics last date",f:toolDeadline},
  {id:"stt",t:"Bolkar likho",d:"Bolo, text ban jayega",i:"mic",c:"text",k:"speech voice typing dictation",f:toolSTT},
  {id:"tts",t:"Text ko awaaz",d:"Likha hua text sunaiye",i:"speaker",c:"text",k:"text to speech read aloud",f:toolTTS}];
-var TL=REG.map(function(x){x.nw=1;return x}).concat(OLD);
+var KEEP="gstinv cashbook bill catalog bulk minisite thumb rate poster festival carousel subs social upiqr walink ledger vcard wmark editor tts".split(" ");
+var TL=REG.concat(OLD).filter(function(x){return KEEP.indexOf(x.id)>=0});
+TL.forEach(function(x){if(x.id==="rate"){x.t="Menu / Rate Card Maker";x.k+=" menu"}if(x.id==="poster")x.t="Offer Poster Maker"});
+CATS=CATS.filter(function(c){return TL.some(function(x){return x.c===c.id})});
 var FAVK="gt_ft_fav",RECK="gt_ft_recent",cur=null,curId=null,catSel="all",query="";
 var byId=function(id){return TL.filter(function(x){return x.id===id})[0]};
 var favs=function(){return ls.get(FAVK,[])};
@@ -2785,7 +2801,7 @@ Q("#fts").oninput=function(e){query=e.target.value;renderTools()};
 Q("#ftbrowse").onclick=function(e){var s=e.target.closest("[data-star]");if(s){e.stopPropagation();toggleFav(s.dataset.star);return}var r=e.target.closest(".ftrc");if(r){open(r.dataset.id);return}var b=e.target.closest(".ftb");if(b)open(b.dataset.id)};
 Q("#ftbrowse").onkeydown=function(e){if(e.key==="Enter"||e.key===" "){var b=e.target.closest&&e.target.closest(".ftb");if(b&&e.target===b){e.preventDefault();open(b.dataset.id)}}};
 Q("#fth").onclick=function(e){if(e.target.closest("#ft-back")){close();return}var s=e.target.closest("[data-star]");if(s)toggleFav(s.dataset.star)};
-Q("#ft-share").href="https://wa.me/?text="+encodeURIComponent("Ye muft tools dekho (bill, GST invoice, scanner, resume, mock test aur "+TL.length+" tools): "+location.href.split("#")[0]+"#freetools");
+Q("#ft-share").href="https://wa.me/?text="+encodeURIComponent("Dukaan aur creator ke liye "+TL.length+" kaam ke tools: "+location.href.split("#")[0]+"#freetools");
 Q("#ftstats").textContent=TL.length+" tools - "+CATS.length+" categories - Rs 0 - phone par chalte hain";
 window.addEventListener("hashchange",function(){if(location.hash!=="#freetools"){if(cur&&cur.stop){try{cur.stop()}catch(e){}}}else if(cur&&cur.resume){cur.resume()}});
 root.ftOpen=open;root.ftTools=TL;root.ftClose=close;
@@ -2924,6 +2940,25 @@ $("#gg").onclick=async()=>{
  console.warn(e);
  $("#authBtn").onclick=()=>{show(true);$("#er").textContent="Sign-in works only on the live website."};
 }
+</script>
+<script>
+(function(){const g=i=>document.getElementById(i),v=(i,d)=>g(i).value.trim()||d,K="gt_clients";
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},save=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function list(){g("e-l").innerHTML=load().map((c,i)=>`<p><b>${esc(c.n)}</b> · ${esc(c.s)} <a target="_blank" rel="noopener" href="https://wa.me/${c.p.replace(/\D/g,"").replace(/^(\d{10})$/,"91$1")}">WhatsApp</a> <button class="btn ghost sm" data-e="del" data-i="${i}">Hatao</button></p>`).join("")}
+function calc(){g("e-r").textContent="Mahine ka munafa: ₹"+((+g("e-k").value)*(+g("e-f").value)-(+g("e-x").value)).toLocaleString("en-IN")}
+g("earn").addEventListener("input",calc);
+g("earn").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;const a=b.dataset.e,n=v("e-n","Aapki Dukaan"),w=v("e-w","products"),c=v("e-c","aapke shehar"),o=g("e-o");
+if(a==="copy"){navigator.clipboard.writeText(o.value);toast("Copy ho gaya");return}
+if(a==="add"){if(!v("e-cn",""))return;const l=load();l.push({n:v("e-cn",""),p:v("e-cp",""),s:g("e-cs").value});save(l);list();return}
+if(a==="del"){const l=load();l.splice(+b.dataset.i,1);save(l);list();return}
+if(a==="prod"||a==="char"){const t=a==="prod"?`Premium advertisement photo of ${w}, studio lighting, clean background, space for offer text`:`${v("e-h","young Indian shop owner, green kurta")}, same face, same hair, same outfit, promoting ${w}, cinematic photo`;location.hash="#image";setTimeout(()=>{g("pr").value=t},80);return}
+const T={post:`INSTAGRAM\n${w} chahiye? ${n}, ${c} aaiye. Aaj hi DM karein.\n#${c.replace(/\s/g,"")} #localbusiness\n\nFACEBOOK\n${c} walo, ${n} par ${w} ki nayi range aa gayi hai. Rate ke liye message karein.\n\nYOUTUBE SHORT\nTitle: ${c} me ${w} yahan milta hai\nHook: Ruko! Kharidne se pehle ye dekho.\n\nWHATSAPP STATUS\n${n}: ${w} available. Order ke liye reply karein.`,
+out:`DUKAANDAAR KO\nNamaste ji, main ${c} se hoon. Aapki dukaan ke liye ek free sample poster banaya hai. Dekhna chahenge?\n\nCREATOR KO\nHi! Aapke videos achhe lage. Ek sample thumbnail free bana doon? Pasand aaye to aage baat karenge.\n\nFOLLOW UP (2 din baad)\nNamaste ji, sample dekh paaye? Koi badlav chahiye to bataiye.`,
+ad:`Headline: ${c} ka bharosa, ${n}\nText: ${w}, sahi daam par. Aaj hi order karein.\nButton: WhatsApp par message\n\nOffer: Is hafte pehle order par khaas chhoot.\nStory: Roz ki zaroorat ka ${w}, ab ${n} se.`,
+brand:`BRAND KIT: ${n}\nColours: #1F6B2E, #A8F03C, #FFFFFF, #0F170B\nFonts: Poppins (heading), Noto Sans (text)\nTagline: ${c} ka apna ${w} store\nTone: seedha, dostana, bharosemand\nLogo idea (Image Studio me daalein): minimal logo for ${n}, ${w}, green, flat vector`,
+month:Array.from({length:30},(_,i)=>{const I=["Product photo","Offer poster","Customer review maango","Banane ka tareeka (reel)","Sawal poochho","Before / after","Dukaan ki jhalak","Best seller","Tip","Order reminder"];return `Din ${i+1}: ${I[i%10]} | ${n}, ${w}, ${c}`}).join("\n")};
+o.value=T[a]});calc();list()})();
 </script>
 </body>
 </html>
